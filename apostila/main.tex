@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figuras/}}
+
+% Codigo MATLAB
+\lstset{
+  language=Matlab,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+  stringstyle=\color{red!60!black},
+  numbers=left, numberstyle=\tiny\color{gray},
+  frame=single, breaklines=true, showstringspaces=false,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+           {ã}{{\~a}}1 {õ}{{\~o}}1 {ç}{{\c c}}1 {â}{{\^a}}1 {ê}{{\^e}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Ç}{{\c C}}1
+}
+
+% Caixas
+\newtcolorbox{resultado}{colback=green!5,colframe=green!50!black,title=Resultado esperado,fonttitle=\bfseries}
+\newtcolorbox{dica}{colback=blue!5,colframe=blue!50!black,title=Dica,fonttitle=\bfseries}
+\newtcolorbox{atencao}{colback=orange!8,colframe=orange!70!black,title=Atenção,fonttitle=\bfseries}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  % \includegraphics[width=3cm]{logo_ufersa.png}\par  % coloque o logo em figuras/
+  \vspace{1cm}
+  {\bfseries\large UNIVERSIDADE FEDERAL RURAL DO SEMI-ÁRIDO\par}
+  {\bfseries CAMPUS PAU DOS FERROS\par}
+  {\bfseries CURSO DE ENGENHARIA DE COMPUTAÇÃO\par}
+  \vspace{0.5cm}
+  {Disciplina: Sistemas de Controle I\par}
+  {Professor: Ádller de Oliveira Guimarães\par}
+  \vspace{3cm}
+  {\bfseries\LARGE Minicurso de MATLAB/Simulink\\aplicados a Sistemas de Controle\par}
+  \vspace{0.5cm}
+  {\itshape Apostila didática\par}
+  \vspace{2cm}
+  {\bfseries Integrantes (Grupo 1)\par}
+  \vspace{0.3cm}
+  Diego Nascimento de Oliveira\par
+  Paulo Henrique Medeiros da Silva\par
+  Frederico Gregorio Emídio Santos Ferreira\par
+  Douglas Patrick Cardozo Freitas\par
+  \vfill
+  Pau dos Ferros/RN\par
+  2026
+\end{titlepage}
+
+\tableofcontents
+
+\input{capitulos/cap01_objetivos}
+\input{capitulos/cap02_acesso}
+\input{capitulos/cap03_matlab}
+\input{capitulos/cap04_simulink}
+\input{capitulos/cap05_transitoria}
+\input{capitulos/cap06_estabilidade_erro}
+\input{capitulos/cap07_digital}
+\input{capitulos/cap08_atividade}
+\input{capitulos/cap09_problemas_referencias}
+
+\end{document}
