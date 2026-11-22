@@ -1,12 +1,91 @@
 % RESPONSÁVEL: (a definir)
-\chapter{Modelagem e análise transitória}
+\section{Modelagem e análise transitória}
+A resposta ao degrau de um sistema revela seu comportamento transitório: a rapidez e a forma como a saída atinge o valor final \cite{nise,ogata}.
 
-\section{Sistemas de primeira ordem}
-% TODO
+\subsection{Sistemas de primeira ordem}
+Um sistema de primeira ordem tem função de transferência $G_1(s)=1/(\tau s+1)$, em que $\tau$ é a constante de tempo. A resposta ao degrau é $y(t)=1-e^{-t/\tau}$. Em $t=\tau$ a saída atinge $63{,}2\%$ do valor final, e o tempo de acomodação (critério de $2\%$) é cerca de $4\tau$. Para comparar três constantes de tempo:
 
-\section{Sistemas de segunda ordem}
-% TODO
+\begin{lstlisting}
+tau = [0.5 1 2];
+hold on
+for k = 1:numel(tau)
+    step(tf(1, [tau(k) 1]))      % G1(s) = 1/(tau*s + 1)
+end
+hold off; grid on
+legend('\tau = 0,5', '\tau = 1', '\tau = 2')
+\end{lstlisting}
 
-\section{Indicadores da resposta (critério de 2\%)}
-% TODO
+\begin{resultado}
+Quanto maior $\tau$, mais lenta a resposta. Os tempos de acomodação são de cerca de $2$ s, $4$ s e $8$ s, respectivamente. Não há sobressinal.
+\end{resultado}
 
+\figura[0.75]{fig05_primeira_ordem.png}{Resposta ao degrau de sistemas de primeira ordem com diferentes constantes de tempo.}
+
+\subsection{Sistemas de segunda ordem}
+A forma padrão é
+\begin{equation}
+  G(s)=\frac{\omega_n^{2}}{s^{2}+2\zeta\omega_n s+\omega_n^{2}},
+\end{equation}
+em que $\omega_n$ é a frequência natural e $\zeta$ o coeficiente de amortecimento. Comparando com a planta comum, $\omega_n^2=10$ e $2\zeta\omega_n=3$, logo
+\begin{equation}
+  \omega_n=\sqrt{10}\approx 3{,}162\ \text{rad/s},\qquad
+  \zeta=\frac{3}{2\sqrt{10}}\approx 0{,}474.
+\end{equation}
+Como $0<\zeta<1$, o sistema é subamortecido: a resposta oscila antes de se acomodar. Para ver o efeito do amortecimento, mantemos $\omega_n$ e variamos $\zeta$:
+
+\begin{lstlisting}
+wn   = sqrt(10);
+zeta = [0.2 0.474 1];
+hold on
+for k = 1:numel(zeta)
+    step(tf(wn^2, [1 2*zeta(k)*wn wn^2]))
+end
+hold off; grid on
+legend('\zeta = 0,2', '\zeta = 0,474', '\zeta = 1')
+\end{lstlisting}
+
+\begin{resultado}
+Com $\zeta=0{,}2$ o sobressinal é de cerca de $52{,}7\%$; com $\zeta=0{,}474$, cerca de $18{,}4\%$; com $\zeta=1$ (amortecimento crítico) não há sobressinal.
+\end{resultado}
+
+\figura[0.75]{fig05_segunda_ordem_zeta.png}{Efeito do coeficiente de amortecimento na resposta ao degrau.}
+
+\subsection{Indicadores da resposta (critério de 2\%)}
+Para $0<\zeta<1$, os indicadores teóricos são
+\begin{equation}
+  \omega_d=\omega_n\sqrt{1-\zeta^{2}},\quad
+  t_p=\frac{\pi}{\omega_d},\quad
+  M_p=e^{-\pi\zeta/\sqrt{1-\zeta^{2}}}\times100\%,\quad
+  t_s\approx\frac{4}{\zeta\omega_n}.
+\end{equation}
+O tempo de acomodação $t_s$ é o instante a partir do qual a resposta permanece dentro de $\pm2\%$ do valor final. No MATLAB, a função \texttt{stepinfo} calcula os indicadores direto da curva:
+
+\begin{lstlisting}
+info = stepinfo(G, 'SettlingTimeThreshold', 0.02)   % critério de 2%
+\end{lstlisting}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Indicadores da resposta ao degrau de $G(s)$: teoria e MATLAB.}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Indicador & Teoria & \texttt{stepinfo} \\
+    \midrule
+    Tempo de subida (10\% a 90\%) & --- & 0,503 s \\
+    Tempo de pico $t_p$ & 1,128 s & 1,136 s \\
+    Sobressinal $M_p$ & 18,4\% & 18,40\% \\
+    Tempo de acomodação $t_s$ (2\%) & 2,67 s & 2,61 s \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A pequena diferença entre teoria e \texttt{stepinfo} é esperada: a fórmula de $t_s$ é uma aproximação, e o MATLAB mede sobre a curva simulada.
+
+\begin{dica}
+Com a figura da resposta aberta, clique com o botão direito na curva e escolha \textit{Characteristics}. Marque \textit{Peak Response}, \textit{Settling Time} e \textit{Rise Time} para ver os pontos sobre o gráfico.
+\end{dica}
+
+\figura[0.8]{fig05_stepinfo.png}{Saída do comando \texttt{stepinfo} na Command Window.}
+\figura[0.75]{fig05_characteristics.png}{Pico, tempo de acomodação e tempo de subida marcados sobre a curva.}
+
+\textbf{Exercício proposto.} Para $\omega_n=\sqrt{10}$ e $\zeta=0{,}7$, calcule $M_p$ e $t_s$ pelas fórmulas e confira com \texttt{stepinfo}.

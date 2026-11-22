@@ -1,12 +1,14 @@
-\documentclass[11pt,a4paper]{report}
+\documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[brazil]{babel}
-\usepackage{lmodern}
+\usepackage{mathpazo}   % fonte Palatino (alternativas: charter | newtxtext,newtxmath)
+\usepackage{microtype}
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{textcomp}
 \usepackage{listings}
 \usepackage{tcolorbox}
 \usepackage{booktabs}
@@ -18,6 +20,7 @@
 % Codigo MATLAB
 \lstset{
   language=Matlab,
+  upquote=true,            % aspas retas no codigo (copiar e colar no MATLAB)
   basicstyle=\ttfamily\small,
   keywordstyle=\color{blue},
   commentstyle=\color{gray},
@@ -34,12 +37,25 @@
 \newtcolorbox{dica}{colback=blue!5,colframe=blue!50!black,title=Dica,fonttitle=\bfseries}
 \newtcolorbox{atencao}{colback=orange!8,colframe=orange!70!black,title=Atenção,fonttitle=\bfseries}
 
+% Figura: \figura[largura]{arquivo.png}{Legenda}
+% Se o arquivo ainda nao existir em figuras/, aparece um quadro com o nome esperado.
+\newcommand{\figura}[3][0.8]{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{figuras/#2}{%
+      \includegraphics[width=#1\textwidth]{figuras/#2}}{%
+      \fbox{\parbox{0.7\textwidth}{\centering\vspace{1.5cm}\textbf{[INSERIR FIGURA]}\\[2pt]\texttt{\detokenize{#2}}\vspace{1.5cm}}}}
+    \caption{#3}
+  \end{figure}}
+
+\setcounter{tocdepth}{2}   % sumario com secoes e subsecoes
+
 \begin{document}
 
 \begin{titlepage}
   \centering
-  % \includegraphics[width=3cm]{logo_ufersa.png}\par  % coloque o logo em figuras/
-  \vspace{1cm}
+  \includegraphics[height=3.5cm]{logo_ufersa.png}\par
+  \vspace{0.8cm}
   {\bfseries\large UNIVERSIDADE FEDERAL RURAL DO SEMI-ÁRIDO\par}
   {\bfseries CAMPUS PAU DOS FERROS\par}
   {\bfseries CURSO DE ENGENHARIA DE COMPUTAÇÃO\par}
@@ -51,12 +67,12 @@
   \vspace{0.5cm}
   {\itshape Apostila didática\par}
   \vspace{2cm}
-  {\bfseries Integrantes (Grupo 1)\par}
+  {\bfseries Autores (Grupo 1)\par}
   \vspace{0.3cm}
   Diego Nascimento de Oliveira\par
-  Paulo Henrique Medeiros da Silva\par
-  Frederico Gregorio Emídio Santos Ferreira\par
   Douglas Patrick Cardozo Freitas\par
+  Frederico Gregorio Emídio Santos Ferreira\par
+  Paulo Henrique Medeiros da Silva\par
   \vfill
   Pau dos Ferros/RN\par
   2026

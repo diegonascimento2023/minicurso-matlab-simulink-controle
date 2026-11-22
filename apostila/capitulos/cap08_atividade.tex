@@ -1,12 +1,73 @@
 % RESPONSÁVEL: (a definir)
-\chapter{Atividade prática}
+\section{Atividade prática}
 
-\section{Enunciado}
-% TODO
+\subsection{Enunciado}
+Considere a planta de segunda ordem
+\begin{equation*}
+  G(s)=\frac{10}{s^{2}+3s+10}.
+\end{equation*}
+\begin{enumerate}
+  \item Obtenha a resposta ao degrau unitário da planta e identifique a frequência natural, o coeficiente de amortecimento, o tempo de pico, o sobressinal e o tempo de acomodação (critério de $2\%$).
+  \item Feche a malha com realimentação negativa unitária. Calcule o erro em regime permanente ao degrau, confira o valor por simulação e verifique a estabilidade pelos polos da malha fechada.
+  \item Discretize a planta por ZOH com $T_s=0{,}1$ s e $T_s=0{,}5$ s. Compare as respostas ao degrau com a da planta contínua e verifique se os polos discretos estão no interior do círculo unitário.
+\end{enumerate}
 
-\section{Passo a passo}
-% TODO
+\subsection{Passo a passo}
+Abra um novo script no MATLAB Online e complete os trechos marcados com \texttt{???}. Os comandos necessários foram apresentados nos Capítulos~5 a 7.
 
-\section{Espaço para resultados}
-% TODO
+\begin{lstlisting}
+%% Atividade prática
+clear; clc; close all;
+G = tf(10, [1 3 10]);
 
+%% Item 1: resposta ao degrau da planta
+info = ???;                      % stepinfo com critério de 2%
+step(G); grid on
+
+%% Item 2: malha fechada
+T        = ???;                  % realimentação negativa unitária
+ess      = ???;                  % erro em regime permanente
+polos_MF = ???;                  % polos da malha fechada
+
+%% Item 3: discretização por ZOH
+Ts1 = 0.1;   Ts2 = 0.5;
+Gd1 = ???;   Gd2 = ???;
+step(G, Gd1, Gd2); grid on
+abs(pole(Gd1)), abs(pole(Gd2))   % polos dentro do círculo unitário?
+\end{lstlisting}
+
+\begin{dica}
+Se travar em algum item, volte ao capítulo correspondente: Capítulo~5 (item 1), Capítulo~6 (item 2) e Capítulo~7 (item 3).
+\end{dica}
+
+\subsection{Espaço para resultados}
+Anote os valores obtidos na Tabela~\ref{tab:atividade} e responda às perguntas abaixo.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Resultados da atividade prática.}
+  \label{tab:atividade}
+  \renewcommand{\arraystretch}{1.7}
+  \begin{tabular}{@{}lp{4.5cm}@{}}
+    \toprule
+    Grandeza & Valor obtido \\
+    \midrule
+    Frequência natural $\omega_n$ & \\
+    Coeficiente de amortecimento $\zeta$ & \\
+    Tempo de pico $t_p$ & \\
+    Sobressinal $M_p$ & \\
+    Tempo de acomodação $t_s$ (2\%) & \\
+    Erro em regime permanente $e_{ss}$ & \\
+    Polos da malha fechada & \\
+    Módulo dos polos discretos ($T_s=0{,}1$ s) & \\
+    Módulo dos polos discretos ($T_s=0{,}5$ s) & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{enumerate}
+  \item A realimentação unitária melhorou ou piorou a precisão em regime? Por quê?
+  \item O que acontece com a resposta discreta quando $T_s$ aumenta de $0{,}1$ s para $0{,}5$ s?
+  \item Os dois sistemas discretos são estáveis? Como você concluiu isso?
+\end{enumerate}
+Os valores de referência estão no arquivo \texttt{matlab/validar\_gabarito.m} do repositório.

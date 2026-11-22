@@ -1,15 +1,89 @@
 % RESPONSÁVEL: (a definir)
-\chapter{Sistemas de controle digital}
+\section{Sistemas de controle digital}
+Em um controlador digital, os sinais são amostrados a intervalos regulares, processados por um computador e reconstruídos para atuar na planta \cite{nise,dorf}. Neste capítulo, discretizamos a planta $G(s)$ e analisamos o efeito do período de amostragem.
 
-\section{Amostragem e período de amostragem}
-% TODO
+\subsection{Amostragem e período de amostragem}
+O \textbf{período de amostragem} $T_s$ é o intervalo entre duas amostras, e $f_s=1/T_s$ é a frequência de amostragem. Quanto maior $T_s$, menos informação do sinal é capturada. Na planta comum, a oscilação tem frequência amortecida $\omega_d\approx2{,}78$ rad/s, ou seja, período de cerca de $2{,}26$ s. Com $T_s=0{,}1$ s há cerca de $22$ amostras por oscilação; com $T_s=0{,}5$ s, apenas cerca de $4{,}5$.
 
-\section{Discretização por ZOH}
-% TODO
+\subsection{Discretização por ZOH}
+O segurador de ordem zero (ZOH, \textit{zero-order hold}) mantém o valor de cada amostra constante até a amostra seguinte. A planta discretizada por ZOH é obtida com \texttt{c2d}:
 
-\section{Polos no plano z e círculo unitário}
-% TODO
+\begin{lstlisting}
+Ts1 = 0.1;   Ts2 = 0.5;
+Gd1 = c2d(G, Ts1, 'zoh')         % discretização com Ts = 0,1 s
+Gd2 = c2d(G, Ts2, 'zoh')         % discretização com Ts = 0,5 s
+\end{lstlisting}
 
-\section{Comparação entre dois períodos de amostragem}
-% TODO
+\begin{resultado}
+As funções de transferência discretas são
+\begin{align*}
+  G_{d1}(z)&=\frac{0{,}045\,z+0{,}0407}{z^{2}-1{,}655\,z+0{,}7408}\quad(T_s=0{,}1\text{ s}),\\[2pt]
+  G_{d2}(z)&=\frac{0{,}6655\,z+0{,}3896}{z^{2}-0{,}1681\,z+0{,}2231}\quad(T_s=0{,}5\text{ s}).
+\end{align*}
+\end{resultado}
 
+\figura[0.75]{fig07_discretizacao.png}{Funções de transferência discretas obtidas com \texttt{c2d}.}
+
+\subsection{Polos no plano z e círculo unitário}
+Os polos discretos se relacionam com os contínuos por $z=e^{sT_s}$. Um sistema discreto é \textbf{estável} quando todos os polos estão \textbf{dentro do círculo unitário} ($|z|<1$). Para os polos $s=-1{,}5\pm j\,2{,}78$, tem-se $|z|=e^{-1{,}5\,T_s}$ e ângulo $\omega_d T_s$. Para plotar os polos junto com o círculo unitário (sem precisar de toolbox adicional):
+
+\begin{lstlisting}
+p1 = pole(Gd1);   p2 = pole(Gd2);
+abs(p1), abs(p2)                 % módulos dos polos
+
+th = linspace(0, 2*pi, 200);
+plot(cos(th), sin(th), 'k--'); hold on        % círculo unitário
+plot(real(p1), imag(p1), 'bx', 'MarkerSize', 10)
+plot(real(p2), imag(p2), 'rx', 'MarkerSize', 10)
+axis equal; grid on
+xlabel('Parte real'); ylabel('Parte imaginária')
+legend('Círculo unitário', 'T_s = 0,1 s', 'T_s = 0,5 s')
+\end{lstlisting}
+
+\begin{resultado}
+Com $T_s=0{,}1$ s, $|z|\approx0{,}861$ e ângulo de cerca de $16^\circ$. Com $T_s=0{,}5$ s, $|z|\approx0{,}472$ e ângulo de cerca de $80^\circ$. Nos dois casos, os polos estão dentro do círculo unitário: o sistema discreto é estável.
+\end{resultado}
+
+\figura[0.65]{fig07_plano_z.png}{Polos discretos no plano $z$ e círculo unitário.}
+
+\subsection{Comparação entre dois períodos de amostragem}
+Para comparar as respostas ao degrau da planta contínua e das duas versões discretas:
+
+\begin{lstlisting}
+step(G, Gd1, Gd2); grid on
+legend('Contínuo', 'T_s = 0,1 s', 'T_s = 0,5 s')
+\end{lstlisting}
+
+O MATLAB desenha as respostas discretas em degraus (``escada''), pois o ZOH mantém o valor entre as amostras. Com $T_s=0{,}1$ s, a curva acompanha bem a planta contínua. Com $T_s=0{,}5$ s, a escada é grosseira e o pico amostrado (cerca de $1{,}17$) fica abaixo do pico real ($1{,}18$), porque poucas amostras caem sobre o máximo da oscilação. O ZOH preserva o ganho em regime: o valor final continua $1$ nos três casos.
+
+\figura[0.8]{fig07_step_comparacao.png}{Resposta ao degrau: planta contínua e discretizações com $T_s=0{,}1$ s e $T_s=0{,}5$ s.}
+
+\subsection{Erro em regime permanente no caso digital}
+Fechando a malha com realimentação unitária nas versões discretas:
+
+\begin{lstlisting}
+Td1 = feedback(Gd1, 1);   Td2 = feedback(Gd2, 1);
+ess1 = 1 - dcgain(Td1)           % erro em regime, Ts = 0,1 s
+ess2 = 1 - dcgain(Td2)           % erro em regime, Ts = 0,5 s
+max(abs(pole(Td1))), max(abs(pole(Td2)))      % estabilidade
+\end{lstlisting}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Resumo da discretização por ZOH.}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    & $T_s=0{,}1$ s & $T_s=0{,}5$ s \\
+    \midrule
+    Módulo dos polos de malha aberta & 0,861 & 0,472 \\
+    Amostras por oscilação & $\approx22$ & $\approx4{,}5$ \\
+    Ganho DC & 1 & 1 \\
+    Maior $|z|$ em malha fechada & 0,884 & 0,783 \\
+    Erro em regime permanente & 0,5 & 0,5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Como o ZOH preserva o ganho DC, $K_p=1$ e o erro em regime para degrau continua $e_{ss}=0{,}5$, igual ao caso contínuo. Em malha fechada, todos os polos permanecem dentro do círculo unitário, e o sistema é estável para os dois períodos.
+
+\textbf{Exercício proposto.} Repita a discretização com $T_s=1$ s. O que muda na resposta ao degrau e no módulo dos polos?

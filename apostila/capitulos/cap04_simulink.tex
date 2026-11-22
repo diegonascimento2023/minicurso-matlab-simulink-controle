@@ -1,12 +1,61 @@
 % RESPONSÁVEL: (a definir)
-\chapter{Primeiros passos no Simulink}
+\section{Primeiros passos no Simulink}
+O Simulink é um ambiente gráfico em que o sistema é montado com blocos ligados por setas, como em um diagrama de blocos de controle. Vamos reproduzir no Simulink a simulação feita por script no capítulo anterior.
 
-\section{Abrindo o Simulink e o Library Browser}
-% TODO
+\subsection{Abrindo o Simulink e o Library Browser}
+Digite \texttt{simulink} na Command Window e, na \textit{Start Page}, clique em \textit{Blank Model}. Abre-se uma tela em branco. O ícone \textit{Library Browser}, na barra do modelo, abre a biblioteca com todos os blocos disponíveis.
 
-\section{Montando o modelo Step, Transfer Fcn e Scope}
-% TODO
+\figura[0.7]{fig04_blank_model.png}{Modelo em branco criado a partir da Start Page.}
+\figura[0.7]{fig04_library_browser.png}{Library Browser com os blocos Step, Transfer Fcn e Scope.}
 
-\section{Configurações de simulação}
-% TODO
+\subsection{Montando o modelo Step, Transfer Fcn e Scope}
+\begin{enumerate}
+  \item No Library Browser, localize e arraste para o modelo os três blocos da Tabela~\ref{tab:blocos}.
+  \item Ligue-os em série, arrastando uma seta da saída de um bloco até a entrada do seguinte: \textbf{Step} $\rightarrow$ \textbf{Transfer Fcn} $\rightarrow$ \textbf{Scope}.
+  \item Dê dois cliques em cada bloco e ajuste os parâmetros da Tabela~\ref{tab:blocos}.
+  \item Salve o modelo como \texttt{malha\_aberta.slx}.
+\end{enumerate}
 
+\begin{table}[htbp]
+  \centering
+  \caption{Blocos e parâmetros do modelo em malha aberta.}
+  \label{tab:blocos}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Bloco & Biblioteca & Parâmetro & Valor \\
+    \midrule
+    Step & \textit{Sources} & \textit{Step time} & \texttt{0} \\
+         &                  & \textit{Initial value} & \texttt{0} \\
+         &                  & \textit{Final value} & \texttt{1} \\
+    Transfer Fcn & \textit{Continuous} & \textit{Numerator coefficients} & \texttt{[10]} \\
+         &                  & \textit{Denominator coefficients} & \texttt{[1 3 10]} \\
+    Scope & \textit{Sinks} & --- & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{atencao}
+O valor padrão do \textit{Step time} é \texttt{1}: o degrau só começa em $t=1$ s. Mude para \texttt{0} para que o tempo na tela coincida com o tempo da resposta.
+\end{atencao}
+
+\figura[0.8]{fig04_modelo_malha_aberta.png}{Modelo em malha aberta: Step, Transfer Fcn e Scope.}
+\figura[0.6]{fig04_parametros_tf.png}{Parâmetros do bloco Transfer Fcn.}
+
+\subsection{Configurações de simulação}
+Abra \textit{Modeling} $\rightarrow$ \textit{Model Settings} e ajuste:
+\begin{itemize}
+  \item \textit{Stop time}: \texttt{10} (a simulação dura 10 s);
+  \item em \textit{Solver}, \textit{Max step size}: \texttt{0.01}. Com o passo padrão, a curva aparece como segmentos retos e o pico fica impreciso; com $0{,}01$ s a curva fica suave.
+\end{itemize}
+Clique em \textit{Run} e dê dois cliques no \textit{Scope} para ver o resultado.
+
+\begin{resultado}
+A curva sobe a partir de zero, passa de $1$ (pico de cerca de $1{,}18$ em $t\approx1{,}13$ s) e se estabiliza em $1$, igual à resposta obtida por script.
+\end{resultado}
+
+\begin{dica}
+A aba \textit{Measurements} do Scope tem o recurso \textit{Peak Finder}, que marca o pico direto na curva.
+\end{dica}
+
+\figura[0.65]{fig04_model_settings.png}{Configurações de simulação do modelo.}
+\figura[0.75]{fig04_scope.png}{Resposta ao degrau exibida no Scope.}

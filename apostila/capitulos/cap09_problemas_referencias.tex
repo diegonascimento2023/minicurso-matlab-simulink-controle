@@ -1,12 +1,27 @@
 % RESPONSÁVEL: (a definir)
-\chapter{Problemas comuns e referências}
-
 \section{Problemas comuns}
-% TODO
 
-\section{Referências}
+\subsection{Sessão expirada no MATLAB Online}
+A sessão cai após um período de inatividade. Entre novamente em \url{https://matlab.mathworks.com}; os arquivos salvos continuam na pasta de trabalho. Variáveis que não foram salvas em um script se perdem, por isso prefira trabalhar em scripts.
+
+\subsection{Comando não reconhecido (toolbox ausente)}
+Mensagens como \textit{Undefined function 'tf'} indicam que a Control System Toolbox não está disponível na sessão. Digite \texttt{ver} para conferir os produtos instalados e verifique se o login foi feito com a conta correta.
+
+\subsection{Gráfico não aparece ou aparece cortado}
+Os gráficos surgem no painel \textit{Figures}. Se não aparecerem, role o painel ou use \texttt{close all} e execute o script novamente. Para ver só uma parte da curva, use o intervalo de tempo em \texttt{step(G, 10)}.
+
+\subsection{Resultado não aparece na Command Window}
+Se uma linha termina com \texttt{;}, o MATLAB executa mas não exibe o resultado. Remova o ponto e vírgula para ver o valor.
+
+\subsection{Simulink: curva quebrada ou degrau começando em 1 s}
+Uma curva formada por segmentos retos indica passo de simulação grande: ajuste \textit{Max step size} para \texttt{0.01}. Se o degrau só começa em $t=1$ s, o parâmetro \textit{Step time} do bloco Step ficou no valor padrão: mude para \texttt{0}.
+
+\phantomsection
+\addcontentsline{toc}{section}{Referências}
 \begin{thebibliography}{9}
 \bibitem{nise} NISE, N. S. \textit{Engenharia de sistemas de controle}. 6. ed. Rio de Janeiro: LTC, 2012.
 \bibitem{ogata} OGATA, K. \textit{Engenharia de controle moderno}. 5. ed. São Paulo: Prentice Hall, 2011.
 \bibitem{dorf} DORF, R. C.; BISHOP, R. H. \textit{Sistemas de controle modernos}. 12. ed. Rio de Janeiro: LTC, 2013.
+\bibitem{mwonline} MATHWORKS. \textit{MATLAB Online}. Disponível em: \url{https://matlab.mathworks.com}. Acesso em: nov. 2026.
+\bibitem{mwdoc} MATHWORKS. \textit{Control System Toolbox Documentation}. Disponível em: \url{https://www.mathworks.com/help/control/}. Acesso em: nov. 2026.
 \end{thebibliography}

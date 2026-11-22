@@ -1,12 +1,44 @@
 % RESPONSÁVEL: (a definir)
-\chapter{Objetivos e visão geral}
+\section{Objetivos e visão geral}
 
-\section{Objetivos do minicurso}
-% TODO
+\subsection{Objetivos do minicurso}
+Este minicurso apresenta o MATLAB Online e o Simulink como ferramentas para simular e analisar sistemas de controle, partindo do zero: não é preciso ter usado o MATLAB antes. Ao final, o participante será capaz de:
+\begin{itemize}
+  \item criar funções de transferência e diagramas de blocos no ambiente;
+  \item simular a resposta ao degrau de sistemas de primeira e segunda ordem e interpretar o efeito da constante de tempo e do amortecimento;
+  \item obter tempo de subida, tempo de pico, sobressinal e tempo de acomodação;
+  \item avaliar a estabilidade a partir dos polos e zeros no plano $s$;
+  \item calcular e conferir por simulação o erro em regime permanente em malha fechada;
+  \item discretizar uma planta por segurador de ordem zero (ZOH) e analisar sua resposta e seus polos no plano $z$.
+\end{itemize}
 
-\section{Pré-requisitos}
-% TODO
+\subsection{Pré-requisitos}
+Noções de transformada de Laplace, função de transferência e diagrama de blocos, vistas na disciplina de Sistemas de Controle I. Não é necessário conhecimento prévio de MATLAB. Cada participante precisa de um computador com navegador atualizado, acesso à internet e uma conta gratuita da MathWorks (o Capítulo~2 mostra como criá-la).
 
-\section{Como usar esta apostila}
-% TODO
+\subsection{Como usar esta apostila}
+Todos os exemplos usam a mesma planta de segunda ordem,
+\begin{equation}
+  G(s)=\frac{10}{s^{2}+3s+10},
+\end{equation}
+para que os resultados possam ser comparados entre capítulos. Adotamos o critério de $2\%$ para o tempo de acomodação. Ao longo do texto, as caixas \textbf{verdes} mostram o resultado esperado, as \textbf{azuis} trazem dicas e as \textbf{laranjas} chamam atenção para erros comuns. Os códigos completos estão no repositório do projeto, em \url{https://github.com/diegonascimento2023/minicurso-matlab-simulink-controle}.
 
+O minicurso tem 120 minutos, distribuídos conforme a Tabela~\ref{tab:roteiro}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Roteiro do minicurso.}
+  \label{tab:roteiro}
+  \begin{tabular}{@{}lcr@{}}
+    \toprule
+    Etapa & Capítulos & Tempo \\
+    \midrule
+    Introdução à ferramenta & 2 a 4 & 10 min \\
+    Modelagem e análise temporal & 5 & 30 min \\
+    Erro em regime permanente e estabilidade & 6 & 25 min \\
+    Sistemas de controle digital & 7 & 30 min \\
+    Atividade prática e encerramento & 8 & 25 min \\
+    \midrule
+    Total & & 120 min \\
+    \bottomrule
+  \end{tabular}
+\end{table}
