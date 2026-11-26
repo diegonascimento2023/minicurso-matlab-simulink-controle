@@ -5,43 +5,50 @@ Usaremos o \textbf{MATLAB Online}, que roda no navegador e dispensa instalação
 \subsection{Criar a conta MathWorks}
 \begin{enumerate}
   \item Acesse \url{https://www.mathworks.com} e clique em \textit{Sign In}, no canto superior direito.
-  \item Escolha a opção de criar uma conta e informe e-mail, nome e país.
-  \item Abra o e-mail de confirmação, valide o endereço e defina uma senha.
+  \item Escolha a opção de criar uma conta, informe o e-mail e confirme-o com o código ou link enviado.
+  \item Preencha o formulário (Figura~\ref{fig:cadastro}): país (\textit{Location}), nome e sobrenome, perfil (\textit{Student}), departamento e função, e confirme ter 13 anos ou mais.
+  \item Clique em \textit{Next} e defina a senha.
 \end{enumerate}
-Use um e-mail que você consiga abrir na hora, pois a confirmação é necessária para entrar.
 
-\figura[0.65]{fig02_cadastro.png}{Tela de criação da conta MathWorks.}
+\figura[0.4]{fig02_cadastro.png}{Formulário de criação da conta MathWorks.\label{fig:cadastro}}
 
 \subsection{Entrar no MATLAB Online}
-Acesse \url{https://matlab.mathworks.com} e faça login com a conta criada. Na primeira vez, o MATLAB Online pode levar alguns instantes para iniciar a sessão.
+Acesse \url{https://matlab.mathworks.com} e faça login com a conta criada. Como a conta ainda não tem licença, aparece uma tela com três opções (Figura~\ref{fig:licenca}). Escolha \textbf{\textit{Use MATLAB Online (basic)}} e clique em \textit{Use now for free}. As outras opções (vincular uma licença institucional ou iniciar o teste de 30 dias) não são necessárias para o minicurso.
+
+\figura[0.8]{fig02_escolha_licenca.png}{Tela de escolha após o login: a opção gratuita é \textit{Use MATLAB Online (basic)}.\label{fig:licenca}}
+
+Na primeira vez, o MATLAB Online pode levar alguns instantes para iniciar a sessão.
 
 \subsection{Conhecendo a interface (Command Window)}
-A tela do MATLAB Online é dividida em painéis (Figura~\ref{fig:interface}):
-\begin{itemize}
-  \item \textit{Current Folder}: arquivos da pasta de trabalho;
-  \item \textit{Command Window}: janela de comandos, onde se digitam instruções após o prompt \texttt{>>} e se veem os resultados. É o ``terminal'' do MATLAB: não existe outro terminal a abrir;
+A tela do MATLAB Online (Figura~\ref{fig:interface}) tem quatro áreas principais:
+\begin{enumerate}
+  \item \textit{faixa de opções}, com as abas \textit{Home}, \textit{Plots} e \textit{Apps}; o botão \textit{Simulink} fica na aba \textit{Home};
+  \item \textit{Files}: arquivos da pasta de trabalho (no MATLAB Drive);
   \item \textit{Workspace}: variáveis criadas na sessão;
-  \item \textit{Figures}: área onde os gráficos aparecem.
-\end{itemize}
+  \item \textit{Command Window}: janela de comandos, onde se digitam instruções após o prompt \texttt{>>} e se veem os resultados. É o ``terminal'' do MATLAB: não existe outro terminal a abrir.
+\end{enumerate}
+Os gráficos aparecem em um painel \textit{Figures}, que surge quando o primeiro gráfico é gerado.
 
-\figura{fig02_interface.png}{Interface do MATLAB Online com os painéis identificados.\label{fig:interface}}
+\figura{fig02_interface.png}{Interface do MATLAB Online: (1) faixa de opções, (2) \textit{Files}, (3) \textit{Workspace} e (4) \textit{Command Window}.\label{fig:interface}}
 
 \begin{dica}
 Três comandos úteis para começar: \texttt{clc} limpa a Command Window, \texttt{clear} apaga as variáveis e \texttt{close all} fecha as figuras.
 \end{dica}
 
-\subsection{Abrir o Simulink}
-Com o MATLAB Online aberto, digite \texttt{simulink} na Command Window (ou use o botão \textit{Simulink} da aba \textit{Home}). Abre-se a \textit{Simulink Start Page}, com os modelos iniciais e o acesso a cursos (Figura~\ref{fig:start}).
+\subsection{Verificar o ambiente}
+Antes de seguir, confirme que o ambiente tem os produtos que o minicurso usa. Na Command Window, digite:
 
-\figura{fig02_simulink_start.png}{Simulink Start Page, aberta pelo comando \texttt{simulink}.\label{fig:start}}
+\begin{lstlisting}
+ver
+\end{lstlisting}
 
-Para confirmar que o ambiente tem tudo o que o minicurso usa, digite \texttt{ver} na Command Window.
+A saída é uma lista de produtos; role até encontrar os nomes abaixo.
 
 \begin{resultado}
-A lista exibida deve conter \textit{MATLAB}, \textit{Simulink} e \textit{Control System Toolbox}.
+A lista deve conter \textit{MATLAB}, \textit{Simulink} e \textit{Control System Toolbox} (Figura~\ref{fig:ver}).
 \end{resultado}
 
-\figura[0.7]{fig02_ver.png}{Saída do comando \texttt{ver}.}
+\figura[0.7]{fig02_ver.png}{Saída do comando \texttt{ver}, com Simulink e Control System Toolbox.\label{fig:ver}}
 
 \subsection{Limites do plano gratuito}
 No momento da elaboração desta apostila, o plano gratuito oferece 20 horas de uso por mês, com sessões que caem após cerca de 15 minutos de inatividade e limite de cerca de 15 minutos de processamento contínuo. Esses valores podem mudar; consulte a página da MathWorks. Na prática, durante o minicurso:
@@ -51,6 +58,7 @@ No momento da elaboração desta apostila, o plano gratuito oferece 20 horas de 
 \end{itemize}
 
 \subsection{Enviar arquivos para o MATLAB Drive}
-Os scripts e modelos do minicurso ficam no repositório do projeto. Baixe o repositório em ZIP, extraia no computador e envie os arquivos para o MATLAB Online com o botão \textit{Upload} (aba \textit{Home}) ou arrastando-os para o painel \textit{Current Folder}. Para abrir, dê dois cliques no arquivo.
+Os scripts e modelos do minicurso ficam no repositório do projeto. Baixe o repositório em ZIP, extraia no computador e envie os arquivos para o MATLAB Online arrastando-os para o painel \textit{Files}. Para abrir, dê dois cliques no arquivo.
+% CONFERIR no MATLAB Online: se existe botao ou item de menu de upload (botao direito no painel Files) e descreve-lo aqui.
 
 \figura[0.7]{fig02_upload.png}{Envio de arquivos para o MATLAB Online.}
