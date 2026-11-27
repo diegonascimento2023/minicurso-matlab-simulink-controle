@@ -17,7 +17,7 @@ Gd2 = c2d(G, Ts2, 'zoh')         % discretização com Ts = 0,5 s
 \begin{resultado}
 As funções de transferência discretas são
 \begin{align*}
-  G_{d1}(z)&=\frac{0{,}045\,z+0{,}0407}{z^{2}-1{,}655\,z+0{,}7408}\quad(T_s=0{,}1\text{ s}),\\[2pt]
+  G_{d1}(z)&=\frac{0{,}04498\,z+0{,}04069}{z^{2}-1{,}655\,z+0{,}7408}\quad(T_s=0{,}1\text{ s}),\\[2pt]
   G_{d2}(z)&=\frac{0{,}6655\,z+0{,}3896}{z^{2}-0{,}1681\,z+0{,}2231}\quad(T_s=0{,}5\text{ s}).
 \end{align*}
 \end{resultado}
@@ -86,4 +86,6 @@ max(abs(pole(Td1))), max(abs(pole(Td2)))      % estabilidade
 
 Como o ZOH preserva o ganho DC, $K_p=1$ e o erro em regime para degrau continua $e_{ss}=0{,}5$, igual ao caso contínuo. Em malha fechada, todos os polos permanecem dentro do círculo unitário, e o sistema é estável para os dois períodos.
 
-\textbf{Exercício proposto.} Repita a discretização com $T_s=1$ s. O que muda na resposta ao degrau e no módulo dos polos?
+Vale lembrar que a estabilidade em malha fechada depende do período de amostragem: períodos maiores podem tirar polos de dentro do círculo unitário.
+
+\textbf{Exercício proposto.} Repita a discretização e o fechamento da malha com $T_s=1$ s. Compare o maior módulo dos polos em malha aberta e em malha fechada e descreva o que muda na estabilidade.

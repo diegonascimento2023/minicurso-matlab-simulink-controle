@@ -3,11 +3,11 @@
 O Simulink é um ambiente gráfico em que o sistema é montado com blocos ligados por setas, como em um diagrama de blocos de controle. Vamos reproduzir no Simulink a simulação feita por script no capítulo anterior.
 
 \subsection{Abrindo o Simulink e o Library Browser}
-Com o MATLAB Online aberto, digite \texttt{simulink} na Command Window (ou use o botão \textit{Simulink} da aba \textit{Home}). Abre-se a \textit{Simulink Start Page} (Figura~\ref{fig:start}), com os modelos iniciais e o acesso a cursos. Clique em \textit{Blank Model}: abre-se uma tela em branco, onde o diagrama será montado. O ícone \textit{Library Browser}, na barra do modelo, abre a biblioteca com todos os blocos disponíveis.
+Com o MATLAB Online aberto, digite \texttt{simulink} na Command Window (ou use o botão \textit{Simulink} da aba \textit{Home}). Abre-se a \textit{Simulink Start Page} (Figura~\ref{fig:start}), com os modelos iniciais e o acesso a cursos. Clique em \textit{Blank Model}: abre-se uma tela em branco, onde o diagrama será montado. O botão \textit{Library Browser}, na aba \textit{Simulation} (grupo \textit{Library}), abre a biblioteca com todos os blocos disponíveis.
 
 \figura{fig04_start_page.png}{Simulink Start Page, aberta pelo comando \texttt{simulink}.\label{fig:start}}
 
-\figura[0.7]{fig04_library_browser.png}{Library Browser com os blocos Step, Transfer Fcn e Scope.}
+\figura[0.7]{fig04_library_browser.png}{Library Browser: a caixa de busca localiza cada bloco pelo nome (\textit{Step}, \textit{Transfer Fcn}, \textit{Scope}).}
 
 \subsection{Montando o modelo Step, Transfer Fcn e Scope}
 \begin{enumerate}
@@ -43,12 +43,8 @@ O valor padrão do \textit{Step time} é \texttt{1}: o degrau só começa em $t=
 \figura[0.6]{fig04_parametros_tf.png}{Parâmetros do bloco Transfer Fcn.}
 
 \subsection{Configurações de simulação}
-Abra \textit{Modeling} $\rightarrow$ \textit{Model Settings} e ajuste:
-\begin{itemize}
-  \item \textit{Stop time}: \texttt{10} (a simulação dura 10 s);
-  \item em \textit{Solver}, \textit{Max step size}: \texttt{0.01}. Com o passo padrão, a curva aparece como segmentos retos e o pico fica impreciso; com $0{,}01$ s a curva fica suave.
-\end{itemize}
-Clique em \textit{Run} e dê dois cliques no \textit{Scope} para ver o resultado.
+O campo \textit{Stop Time}, na aba \textit{Simulation}, já vem com \texttt{10.0}: a simulação dura 10 s, valor que usaremos. Falta ajustar o passo máximo do solver. Abra a aba \textit{Modeling} $\rightarrow$ \textit{Model Settings} (abre-se a janela Configuration Parameters) e, em \textit{Solver}, defina \textit{Max step size} como \texttt{0.01}. Com o passo padrão, a curva aparece como segmentos retos e o pico fica impreciso; com $0{,}01$ s a curva fica suave.
+Clique em \textit{Run} (aba \textit{Simulation}) e dê dois cliques no \textit{Scope} para ver o resultado.
 
 \begin{resultado}
 A curva sobe a partir de zero, passa de $1$ (pico de cerca de $1{,}18$ em $t\approx1{,}13$ s) e se estabiliza em $1$, igual à resposta obtida por script.

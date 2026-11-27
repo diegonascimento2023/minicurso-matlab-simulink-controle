@@ -81,11 +81,10 @@ info = stepinfo(G, 'SettlingTimeThreshold', 0.02)   % critério de 2%
 
 A pequena diferença entre teoria e \texttt{stepinfo} é esperada: a fórmula de $t_s$ é uma aproximação, e o MATLAB mede sobre a curva simulada.
 
-\begin{dica}
-Com a figura da resposta aberta, clique com o botão direito na curva e escolha \textit{Characteristics}. Marque \textit{Peak Response}, \textit{Settling Time} e \textit{Rise Time} para ver os pontos sobre o gráfico.
-\end{dica}
+\figura[0.7]{fig05_stepinfo.png}{Saída do comando \texttt{stepinfo} na Command Window.}
 
-\figura[0.8]{fig05_stepinfo.png}{Saída do comando \texttt{stepinfo} na Command Window.}
-\figura[0.75]{fig05_characteristics.png}{Pico, tempo de acomodação e tempo de subida marcados sobre a curva.}
+Também é possível ver esses indicadores sobre a curva. Com o gráfico da resposta aberto, clique com o botão direito na curva, escolha \textit{Characteristics} e marque \textit{Peak Response}, \textit{Rise Time} e \textit{Settling Time} (Figura~\ref{fig:charac}). Clique em cada ponto marcado para ver o valor correspondente.
+
+\figura[0.7]{fig05_characteristics.png}{Menu \textit{Characteristics}, com \textit{Peak Response}, \textit{Rise Time} e \textit{Settling Time} marcados, e os pontos correspondentes sobre a curva de $G(s)$.\label{fig:charac}}
 
 \textbf{Exercício proposto.} Para $\omega_n=\sqrt{10}$ e $\zeta=0{,}7$, calcule $M_p$ e $t_s$ pelas fórmulas e confira com \texttt{stepinfo}.
