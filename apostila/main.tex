@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[brazil]{babel}
+\usepackage[brazilian]{babel}
 \usepackage{mathpazo}   % fonte Palatino (alternativas: charter | newtxtext,newtxmath)
 \usepackage{microtype}
 \usepackage[a4paper,margin=2.5cm]{geometry}
@@ -13,6 +13,9 @@
 \usepackage{tcolorbox}
 \usepackage{booktabs}
 \usepackage{float}
+\usepackage{etoolbox}
+\usepackage{indentfirst}   % recuo tambem no primeiro paragrafo de cada secao
+\usepackage[section]{placeins}   % figuras e tabelas nao atravessam para o capitulo seguinte
 \usepackage[hidelinks]{hyperref}
 
 \graphicspath{{figuras/}}
@@ -27,10 +30,15 @@
   stringstyle=\color{red!60!black},
   numbers=none, columns=flexible, keepspaces=true,   % codigo limpo ao copiar do PDF
   frame=single, breaklines=true, showstringspaces=false,
+  aboveskip=10pt, belowskip=10pt,   % espaco entre o texto e as caixas de codigo
   literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
            {ã}{{\~a}}1 {õ}{{\~o}}1 {ç}{{\c c}}1 {â}{{\^a}}1 {ê}{{\^e}}1
            {Á}{{\'A}}1 {É}{{\'E}}1 {Ç}{{\c C}}1
 }
+
+% Codigo MATLAB nao quebra entre paginas
+\BeforeBeginEnvironment{lstlisting}{\par\noindent\begin{minipage}{\linewidth}}
+\AfterEndEnvironment{lstlisting}{\end{minipage}\par}
 
 % Caixas
 \newtcolorbox{resultado}{colback=green!5,colframe=green!50!black,title=Resultado esperado,fonttitle=\bfseries}
@@ -40,7 +48,7 @@
 % Figura: \figura[largura]{arquivo.png}{Legenda}
 % Se o arquivo ainda nao existir em figuras/, aparece um quadro com o nome esperado.
 \newcommand{\figura}[3][0.8]{%
-  \begin{figure}[htbp]
+  \begin{figure}[H]
     \centering
     \IfFileExists{figuras/#2}{%
       \includegraphics[width=#1\textwidth]{figuras/#2}}{%

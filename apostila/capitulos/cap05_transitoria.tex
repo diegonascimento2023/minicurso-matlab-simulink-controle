@@ -1,4 +1,4 @@
-% RESPONSÁVEL: (a definir)
+
 \section{Modelagem e análise transitória}
 A resposta ao degrau de um sistema revela seu comportamento transitório: a rapidez e a forma como a saída atinge o valor final \cite{nise,ogata}.
 
@@ -16,10 +16,10 @@ legend('\tau = 0,5', '\tau = 1', '\tau = 2')
 \end{lstlisting}
 
 \begin{resultado}
-Quanto maior $\tau$, mais lenta a resposta. Os tempos de acomodação são de cerca de $2$ s, $4$ s e $8$ s, respectivamente. Não há sobressinal.
+Quanto maior $\tau$, mais lenta a resposta. Os tempos de acomodação são de cerca de $2$ s, $4$ s e $8$ s, respectivamente. Não há sobressinal (Figura~\ref{fig:primeira}).
 \end{resultado}
 
-\figura[0.75]{fig05_primeira_ordem.png}{Resposta ao degrau de sistemas de primeira ordem com diferentes constantes de tempo.}
+\figura[0.85]{fig05_primeira_ordem.png}{Resposta ao degrau de sistemas de primeira ordem com diferentes constantes de tempo.\label{fig:primeira}}
 
 \subsection{Sistemas de segunda ordem}
 A forma padrão é
@@ -45,10 +45,10 @@ legend('\zeta = 0,2', '\zeta = 0,474', '\zeta = 1')
 \end{lstlisting}
 
 \begin{resultado}
-Com $\zeta=0{,}2$ o sobressinal é de cerca de $52{,}7\%$; com $\zeta=0{,}474$, cerca de $18{,}4\%$; com $\zeta=1$ (amortecimento crítico) não há sobressinal.
+Com $\zeta=0{,}2$ o sobressinal é de cerca de $52{,}7\%$; com $\zeta=0{,}474$, cerca de $18{,}4\%$; com $\zeta=1$ (amortecimento crítico) não há sobressinal (Figura~\ref{fig:segunda}).
 \end{resultado}
 
-\figura[0.75]{fig05_segunda_ordem_zeta.png}{Efeito do coeficiente de amortecimento na resposta ao degrau.}
+\figura[0.85]{fig05_segunda_ordem_zeta.png}{Efeito do coeficiente de amortecimento na resposta ao degrau.\label{fig:segunda}}
 
 \subsection{Indicadores da resposta (critério de 2\%)}
 Para $0<\zeta<1$, os indicadores teóricos são
@@ -64,9 +64,12 @@ O tempo de acomodação $t_s$ é o instante a partir do qual a resposta permanec
 info = stepinfo(G, 'SettlingTimeThreshold', 0.02)   % critério de 2%
 \end{lstlisting}
 
+A Tabela~\ref{tab:indic} compara os indicadores teóricos com os obtidos por \texttt{stepinfo}.
+
 \begin{table}[htbp]
   \centering
   \caption{Indicadores da resposta ao degrau de $G(s)$: teoria e MATLAB.}
+  \label{tab:indic}
   \begin{tabular}{@{}lcc@{}}
     \toprule
     Indicador & Teoria & \texttt{stepinfo} \\
@@ -79,12 +82,13 @@ info = stepinfo(G, 'SettlingTimeThreshold', 0.02)   % critério de 2%
   \end{tabular}
 \end{table}
 
-A pequena diferença entre teoria e \texttt{stepinfo} é esperada: a fórmula de $t_s$ é uma aproximação, e o MATLAB mede sobre a curva simulada.
+A Figura~\ref{fig:stepinfo} mostra a saída do comando. A pequena diferença entre teoria e \texttt{stepinfo} é esperada: a fórmula de $t_s$ é uma aproximação, e o MATLAB mede sobre a curva simulada.
 
-\figura[0.7]{fig05_stepinfo.png}{Saída do comando \texttt{stepinfo} na Command Window.}
+\figura[0.8]{fig05_stepinfo.png}{Saída do comando \texttt{stepinfo} na Command Window.\label{fig:stepinfo}}
 
 Também é possível ver esses indicadores sobre a curva. Com o gráfico da resposta aberto, clique com o botão direito na curva, escolha \textit{Characteristics} e marque \textit{Peak Response}, \textit{Rise Time} e \textit{Settling Time} (Figura~\ref{fig:charac}). Clique em cada ponto marcado para ver o valor correspondente.
 
-\figura[0.7]{fig05_characteristics.png}{Menu \textit{Characteristics}, com \textit{Peak Response}, \textit{Rise Time} e \textit{Settling Time} marcados, e os pontos correspondentes sobre a curva de $G(s)$.\label{fig:charac}}
+\figura[0.8]{fig05_characteristics.png}{Menu \textit{Characteristics}, com \textit{Peak Response}, \textit{Rise Time} e \textit{Settling Time} marcados, e os pontos correspondentes sobre a curva de $G(s)$.\label{fig:charac}}
 
 \textbf{Exercício proposto.} Para $\omega_n=\sqrt{10}$ e $\zeta=0{,}7$, calcule $M_p$ e $t_s$ pelas fórmulas e confira com \texttt{stepinfo}.
+\newpage      % o texto seguinte começa na página nova

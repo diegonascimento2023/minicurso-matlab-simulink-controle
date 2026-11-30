@@ -1,4 +1,4 @@
-% RESPONSÁVEL: (a definir)
+
 \section{Sistemas de controle digital}
 Em um controlador digital, os sinais são amostrados a intervalos regulares, processados por um computador e reconstruídos para atuar na planta \cite{nise,dorf}. Neste capítulo, discretizamos a planta $G(s)$ e analisamos o efeito do período de amostragem.
 
@@ -15,14 +15,14 @@ Gd2 = c2d(G, Ts2, 'zoh')         % discretização com Ts = 0,5 s
 \end{lstlisting}
 
 \begin{resultado}
-As funções de transferência discretas são
+As funções de transferência discretas (Figura~\ref{fig:discr}) são
 \begin{align*}
   G_{d1}(z)&=\frac{0{,}04498\,z+0{,}04069}{z^{2}-1{,}655\,z+0{,}7408}\quad(T_s=0{,}1\text{ s}),\\[2pt]
   G_{d2}(z)&=\frac{0{,}6655\,z+0{,}3896}{z^{2}-0{,}1681\,z+0{,}2231}\quad(T_s=0{,}5\text{ s}).
 \end{align*}
 \end{resultado}
 
-\figura[0.75]{fig07_discretizacao.png}{Funções de transferência discretas obtidas com \texttt{c2d}.}
+\figura[0.55]{fig07_discretizacao.png}{Funções de transferência discretas obtidas com \texttt{c2d}.\label{fig:discr}}
 
 \subsection{Polos no plano z e círculo unitário}
 Os polos discretos se relacionam com os contínuos por $z=e^{sT_s}$. Um sistema discreto é \textbf{estável} quando todos os polos estão \textbf{dentro do círculo unitário} ($|z|<1$). Para os polos $s=-1{,}5\pm j\,2{,}78$, tem-se $|z|=e^{-1{,}5\,T_s}$ e ângulo $\omega_d T_s$. Para plotar os polos junto com o círculo unitário (sem precisar de toolbox adicional):
@@ -36,27 +36,27 @@ plot(cos(th), sin(th), 'k--'); hold on        % círculo unitário
 plot(real(p1), imag(p1), 'bx', 'MarkerSize', 10)
 plot(real(p2), imag(p2), 'rx', 'MarkerSize', 10)
 axis equal; grid on
-xlabel('Parte real'); ylabel('Parte imaginária')
-legend('Círculo unitário', 'T_s = 0,1 s', 'T_s = 0,5 s')
+xlabel('Parte real'); ylabel('Parte imaginaria')
+legend('Circulo unitario', 'T_s = 0,1 s', 'T_s = 0,5 s')
 \end{lstlisting}
 
 \begin{resultado}
-Com $T_s=0{,}1$ s, $|z|\approx0{,}861$ e ângulo de cerca de $16^\circ$. Com $T_s=0{,}5$ s, $|z|\approx0{,}472$ e ângulo de cerca de $80^\circ$. Nos dois casos, os polos estão dentro do círculo unitário: o sistema discreto é estável.
+Com $T_s=0{,}1$ s, $|z|\approx0{,}861$ e ângulo de cerca de $16^\circ$. Com $T_s=0{,}5$ s, $|z|\approx0{,}472$ e ângulo de cerca de $80^\circ$. Nos dois casos (Figura~\ref{fig:planoz}), os polos estão dentro do círculo unitário: o sistema discreto é estável.
 \end{resultado}
 
-\figura[0.65]{fig07_plano_z.png}{Polos discretos no plano $z$ e círculo unitário.}
+\figura[0.4]{fig07_plano_z.png}{Polos discretos no plano $z$ e círculo unitário.\label{fig:planoz}}
 
 \subsection{Comparação entre dois períodos de amostragem}
 Para comparar as respostas ao degrau da planta contínua e das duas versões discretas:
 
 \begin{lstlisting}
 step(G, Gd1, Gd2); grid on
-legend('Contínuo', 'T_s = 0,1 s', 'T_s = 0,5 s')
+legend('Continuo', 'T_s = 0,1 s', 'T_s = 0,5 s')
 \end{lstlisting}
 
-O MATLAB desenha as respostas discretas em degraus (``escada''), pois o ZOH mantém o valor entre as amostras. Com $T_s=0{,}1$ s, a curva acompanha bem a planta contínua. Com $T_s=0{,}5$ s, a escada é grosseira e o pico amostrado (cerca de $1{,}17$) fica abaixo do pico real ($1{,}18$), porque poucas amostras caem sobre o máximo da oscilação. O ZOH preserva o ganho em regime: o valor final continua $1$ nos três casos.
+O MATLAB desenha as respostas discretas em degraus (``escada''), pois o ZOH mantém o valor entre as amostras. Com $T_s=0{,}1$ s, a curva acompanha bem a planta contínua (Figura~\ref{fig:stepcomp}). Com $T_s=0{,}5$ s, a escada é grosseira e o pico amostrado (cerca de $1{,}17$) fica abaixo do pico real ($1{,}18$), porque poucas amostras caem sobre o máximo da oscilação. O ZOH preserva o ganho em regime: o valor final continua $1$ nos três casos.
 
-\figura[0.8]{fig07_step_comparacao.png}{Resposta ao degrau: planta contínua e discretizações com $T_s=0{,}1$ s e $T_s=0{,}5$ s.}
+\figura[0.95]{fig07_step_comparacao.png}{Resposta ao degrau: planta contínua e discretizações com $T_s=0{,}1$ s e $T_s=0{,}5$ s.\label{fig:stepcomp}}
 
 \subsection{Erro em regime permanente no caso digital}
 Fechando a malha com realimentação unitária nas versões discretas:
@@ -68,9 +68,12 @@ ess2 = 1 - dcgain(Td2)           % erro em regime, Ts = 0,5 s
 max(abs(pole(Td1))), max(abs(pole(Td2)))      % estabilidade
 \end{lstlisting}
 
+A Tabela~\ref{tab:zoh} resume os resultados da discretização.
+
 \begin{table}[htbp]
   \centering
   \caption{Resumo da discretização por ZOH.}
+  \label{tab:zoh}
   \begin{tabular}{@{}lcc@{}}
     \toprule
     & $T_s=0{,}1$ s & $T_s=0{,}5$ s \\

@@ -1,4 +1,4 @@
-% RESPONSÁVEL: (a definir)
+
 \section{Estabilidade e erro em regime permanente}
 
 \subsection{Polos e zeros}
@@ -11,18 +11,18 @@ pzmap(G)                         % mapa de polos e zeros
 \end{lstlisting}
 
 \begin{resultado}
-Os polos de $G(s)$ são $-1{,}5\pm j\,2{,}78$ (parte real negativa) e não há zeros. No mapa, os polos aparecem como $\times$, ambos à esquerda do eixo imaginário. Portanto, $G(s)$ é estável.
+Os polos de $G(s)$ são $-1{,}5\pm j\,2{,}78$ (parte real negativa) e não há zeros. No mapa (Figura~\ref{fig:pzmap}), os polos aparecem como $\times$, ambos à esquerda do eixo imaginário. Portanto, $G(s)$ é estável.
 \end{resultado}
 
-\figura[0.7]{fig06_pzmap.png}{Mapa de polos e zeros de $G(s)$.}
+\figura[0.7]{fig06_pzmap.png}{Mapa de polos e zeros de $G(s)$.\label{fig:pzmap}}
 
 Para comparar os três casos, a Tabela~\ref{tab:estab} traz exemplos de segunda ordem e a Figura~\ref{fig:estab} mostra a resposta de cada um.
 
 \begin{lstlisting}
 G1 = tf(1, [1 3 10]);   G2 = tf(1, [1 0 4]);   G3 = tf(1, [1 -1 4]);
-subplot(3,1,1); step(G1, 10); title('Estável')
-subplot(3,1,2); step(G2, 10); title('Marginalmente estável')
-subplot(3,1,3); step(G3, 10); title('Instável')
+subplot(3,1,1); step(G1, 10); title('Estavel')
+subplot(3,1,2); step(G2, 10); title('Marginalmente estavel')
+subplot(3,1,3); step(G3, 10); title('Instavel')
 \end{lstlisting}
 
 \begin{table}[htbp]
@@ -40,7 +40,7 @@ subplot(3,1,3); step(G3, 10); title('Instável')
   \end{tabular}
 \end{table}
 
-\figura[0.7]{fig06_comparacao_estabilidade.png}{Respostas ao degrau de um sistema estável, um marginal e um instável.\label{fig:estab}}
+\figura[0.8]{fig06_comparacao_estabilidade.png}{Respostas ao degrau de um sistema estável, um marginal e um instável.\label{fig:estab}}
 
 \subsection{Malha fechada e erro em regime}
 Com realimentação negativa unitária, a função de transferência de malha fechada é $T(s)=G(s)/(1+G(s))$, isto é,
@@ -66,24 +66,27 @@ legend('Malha aberta', 'Malha fechada')
 $e_{ss}=0{,}5$ e os polos da malha fechada são $-1{,}5\pm j\,4{,}21$, portanto o sistema é estável. Como $\zeta$ cai para cerca de $0{,}335$, o sobressinal sobe para cerca de $33\%$ em relação ao valor final $0{,}5$ (pico próximo de $0{,}66$).
 \end{resultado}
 
-Note que, sem ação integral, a realimentação unitária reduz o ganho de regime de $1$ para $K_p/(1+K_p)=0{,}5$.
+Note que, sem ação integral, a realimentação unitária reduz o ganho de regime de $1$ para $K_p/(1+K_p)=0{,}5$ (Figura~\ref{fig:malha}).
 
-\figura[0.75]{fig06_malha_aberta_fechada.png}{Malha aberta e malha fechada: valores finais em $1$ e $0{,}5$.}
+\figura[0.75]{fig06_malha_aberta_fechada.png}{Malha aberta e malha fechada: valores finais em $1$ e $0{,}5$.\label{fig:malha}}
 
 \subsection{Modelo com realimentação no Simulink}
-Para montar a malha fechada no Simulink, parta do modelo \texttt{malha\_aberta.slx}, salve uma cópia como \texttt{malha\_fechada.slx} e:
+Para montar a malha fechada no Simulink (Figura~\ref{fig:diagrama}), parta do modelo \texttt{malha\_aberta.slx}, salve uma cópia como \texttt{malha\_fechada.slx} e:
 \begin{enumerate}
-  \item adicione um bloco \textbf{Sum} (\textit{Math Operations}) e, nos parâmetros, coloque \textit{List of signs} igual a \texttt{|+-};
-  \item ligue o \textbf{Step} à entrada positiva do Sum e a saída do Sum ao \textbf{Transfer Fcn};
-  \item leve a saída do Transfer Fcn ao Scope e, a partir dela, uma linha de volta à entrada negativa do Sum (para criar a ramificação, arraste a partir de um ponto da linha segurando \textit{Ctrl});
-  \item rode a simulação com \textit{Stop time} igual a \texttt{10}.
+  \item Adicione um bloco \textbf{Sum} (\textit{Math Operations}) e, nos parâmetros, coloque \textit{List of signs} igual a \texttt{|+-};
+  \item Ligue o \textbf{Step} à entrada positiva do Sum e a saída do Sum ao \textbf{Transfer Fcn};
+  \item Leve a saída do Transfer Fcn ao Scope e, a partir dela, uma linha de volta à entrada negativa do Sum (para criar a ramificação, arraste a partir de um ponto da linha segurando \textit{Ctrl});
+  \item Rode a simulação com \textit{Stop time} igual a \texttt{10}.
 \end{enumerate}
 
 \begin{resultado}
 O Scope mostra a saída se estabilizando em $0{,}5$, com pico próximo de $0{,}66$, igual à simulação por script. A diferença entre o degrau (valor $1$) e o valor final é o erro em regime permanente.
 \end{resultado}
 
-\figura[0.8]{fig06_diagrama_malha_fechada.png}{Diagrama de blocos em malha fechada no Simulink.}
-\figura[0.75]{fig06_scope_malha_fechada.png}{Saída da malha fechada no Scope.}
+\figura[0.9]{fig06_diagrama_malha_fechada.png}{Diagrama de blocos em malha fechada no Simulink.\label{fig:diagrama}}
+Ao rodar a simulação, o \textit{Scope} mostra a saída da Figura~\ref{fig:scopemf}.
+
+\figura[0.8]{fig06_scope_malha_fechada.png}{Saída da malha fechada no Scope.\label{fig:scopemf}}
 
 \textbf{Exercício proposto.} Multiplique a planta por um ganho $K=5$ e refaça a malha fechada. Calcule $e_{ss}=1/(1+K_p)$ com $K_p=5$ e confira por simulação (valor esperado: $e_{ss}\approx0{,}167$).
+\newpage      % o texto seguinte começa na página nova
