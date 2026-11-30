@@ -64,4 +64,4 @@ pdflatex main.tex   # segunda vez, para o sumário
 
 ## Licenças
 
-Código: MIT (ver `LICENSE`). Texto da apostila: CC BY 4.0.
+Código e texto da apostila: MIT (ver `LICENSE`).
