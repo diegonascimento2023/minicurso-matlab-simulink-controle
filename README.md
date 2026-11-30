@@ -1,7 +1,7 @@
 # Minicurso: MATLAB/Simulink aplicados a Sistemas de Controle
 
 Projeto final da disciplina **Sistemas de Controle I** (Engenharia de Computação, UFERSA, Campus Pau dos Ferros), Grupo 1.
-Professor: Ádller de Oliveira Guimarães. Apresentação: 10/12/2026.
+Professor: Ádller de Oliveira Guimarães.
 
 **Integrantes:** Diego Nascimento de Oliveira, Douglas Patrick Cardozo Freitas e Paulo Henrique Medeiros da Silva.
 
