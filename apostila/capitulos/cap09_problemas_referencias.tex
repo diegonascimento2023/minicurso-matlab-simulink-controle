@@ -16,6 +16,9 @@ Se uma linha termina com \texttt{;}, o MATLAB executa mas não exibe o resultado
 \subsection{Simulink: curva quebrada ou degrau começando em 1 s}
 Uma curva formada por segmentos retos indica passo de simulação grande: ajuste \textit{Max step size} para \texttt{0.01}. Se o degrau só começa em $t=1$ s, o parâmetro \textit{Step time} do bloco Step ficou no valor padrão: mude para \texttt{0}.
 
+\subsection{Linmod devolve um sistema vazio ou dá erro}
+Confira se o modelo tem os blocos \textbf{In1} e \textbf{Out1}, se foi salvo e se a pasta atual do MATLAB é a pasta do modelo. Use o nome sem extensão: \texttt{linmod('ex1\_linmod')}.
+
 \phantomsection
 \addcontentsline{toc}{section}{Referências}
 \begin{thebibliography}{9}

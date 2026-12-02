@@ -27,7 +27,7 @@ step(G, T); grid on
 title('Malha aberta e malha fechada')
 legend('Malha aberta', 'Malha fechada', 'Location', 'southeast')
 
-%% Exportar as figuras da apostila (só autores)
+%% 6.3 Exportar as figuras da apostila (só autores)
 if salvar_figuras
     figs  = {fig1, fig2, fig3};
     nomes = {'fig06_pzmap.png', 'fig06_comparacao_estabilidade.png', ...
@@ -38,3 +38,13 @@ if salvar_figuras
         exportgraphics(figs{k}, nomes{k}, 'Resolution', 250)
     end
 end
+
+%% 6.4 Simplificação de blocos com linmod
+% Requer ex1_linmod.slx (In1 -> Sum -> Transfer Fcn -> Out1, com Gain H = 2
+% na realimentação) na pasta atual.
+H = 2;                          % ganho da realimentação (o mesmo do modelo)
+[A,B,C,D] = linmod('ex1_linmod');
+sys = ss(A,B,C,D);
+Tsimp = tf(sys)                 % esperado: 10/(s^2 + 3s + 30)
+[num,den] = ss2tf(A,B,C,D)      % esperado: [10] e [1 3 30]
+Tref = feedback(G, H)           % conferência: deve dar o mesmo resultado

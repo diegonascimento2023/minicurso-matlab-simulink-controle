@@ -35,9 +35,9 @@ Usamos o **MATLAB Online** (gratuito, roda no navegador, sem instalação):
 | 1 | `matlab/cap03_tf_step.m` | 3 | cria `G(s)` com `tf` e simula o degrau |
 | 2 | `simulink/malha_aberta.slx` | 4 | Step, Transfer Fcn e Scope em malha aberta |
 | 3 | `matlab/cap05_transitoria.m` | 5 | primeira e segunda ordem, `stepinfo` |
-| 4 | `matlab/cap06_estabilidade_erro.m` | 6 | polos e zeros, malha fechada, erro em regime |
+| 4 | `matlab/cap06_estabilidade_erro.m` | 6 | polos e zeros, malha fechada, erro em regime e simplificação com `linmod` |
 | 5 | `simulink/malha_fechada.slx` | 6 | malha fechada com realimentação unitária |
-| 6 | `matlab/cap07_digital.m` | 7 | discretização por ZOH, plano z, erro em regime digital |
+| 6 | `simulink/ex1_linmod.slx` | 6 | modelo com In1/Out1 e Gain H = 2, usado pelo `linmod` na seção 6.4 do script |
 | 7 | `matlab/cap08_atividade.m` | 8 | atividade prática (versão resolvida) |
 
 Nos modelos Simulink, *Stop time* = 10 e *Max step size* = 0.01.

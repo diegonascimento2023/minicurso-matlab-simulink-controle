@@ -89,4 +89,39 @@ Ao rodar a simulação, o \textit{Scope} mostra a saída da Figura~\ref{fig:scop
 \figura[0.8]{fig06_scope_malha_fechada.png}{Saída da malha fechada no Scope.\label{fig:scopemf}}
 
 \textbf{Exercício proposto.} Multiplique a planta por um ganho $K=5$ e refaça a malha fechada. Calcule $e_{ss}=1/(1+K_p)$ com $K_p=5$ e confira por simulação (valor esperado: $e_{ss}\approx0{,}167$).
+\subsection{Simplificação de blocos com \texttt{linmod}}
+Um diagrama com vários blocos pode ser reduzido a uma única função de transferência. No Simulink isso é feito pela função \texttt{linmod}, que lê um modelo salvo e devolve o sistema linearizado em espaço de estados $(A,B,C,D)$. O procedimento tem três passos:
+\begin{enumerate}
+  \item \textbf{Desenhar} o sistema, usando os blocos \textbf{In1} (\textit{Sources}) e \textbf{Out1} (\textit{Sinks}) no lugar do Step e do Scope, pois são eles que definem a entrada e a saída da função de transferência (Figura~\ref{fig:linmod});
+  \item \textbf{Salvar} o modelo na mesma pasta do script, aqui com o nome \texttt{ex1\_linmod.slx};
+  \item \textbf{Chamar} \texttt{linmod} com o nome do modelo, sem a extensão.
+\end{enumerate}
+
+Neste exemplo a realimentação não é unitária: um bloco \textbf{Gain} (\textit{Math Operations}) com valor $H=2$ fica no caminho de volta. Assim,
+\begin{equation}
+  T(s)=\frac{G(s)}{1+G(s)H}=\frac{10}{s^{2}+3s+30}.
+\end{equation}
+
+\begin{dica}
+O Gain nasce apontando para a direita. Para usá-lo na realimentação, selecione o bloco e aplique \textit{Flip Block} (\texttt{Ctrl+I}), que inverte entrada e saída e o deixa apontando para a esquerda. O \texttt{Ctrl+R} gira o bloco em $90^{\circ}$. Os dois comandos também estão no menu do botão direito, em \textit{Rotate \& Flip}, e na aba \textit{Format}.
+\end{dica}
+
+\figura[0.9]{fig06_diagrama_linmod.png}{Modelo \texttt{ex1\_linmod}: realimentação com ganho $H=2$, com \textit{In1} e \textit{Out1}.\label{fig:linmod}}
+
+\begin{lstlisting}
+[A,B,C,D] = linmod('ex1_linmod');   % linearização do modelo salvo
+sys = ss(A,B,C,D);                  % sistema em espaço de estados
+tf(sys)                             % função de transferência equivalente
+[num,den] = ss2tf(A,B,C,D);         % numerador e denominador em vetores
+\end{lstlisting}
+
+\begin{resultado}
+O MATLAB mostra $\dfrac{10}{s^{2}+3s+30}$, o mesmo resultado de \texttt{feedback(G,2)}, e \texttt{num} e \texttt{den} saem como \texttt{[10]} e \texttt{[1 3 30]}. Se aparecerem termos da ordem de $10^{-15}$, são apenas ruído numérico.
+\end{resultado}
+
+\begin{atencao}
+A pasta atual do MATLAB deve ser a pasta onde o modelo foi salvo. Sem os blocos \textit{In1} e \textit{Out1}, o sistema devolvido não tem entrada nem saída.
+\end{atencao}
+
+\textbf{Exercício proposto.} Insira um bloco \textbf{Gain} com valor $5$ entre o Sum e a planta, salve e rode \texttt{linmod} de novo. Confira que o resultado é $50/(s^{2}+3s+110)$.
 \newpage      % o texto seguinte começa na página nova
