@@ -1,0 +1,288 @@
+% ------------------------------------------------
+% SLIDE 17 - SISTEMAS DE 1ª ORDEM (CONCEITO)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\begin{frame}[t]{MODELAGEM E ANÁLISE TRANSITÓRIA}
+    \subtituloSlide{SISTEMAS DE 1ª ORDEM: MODELO E PARÂMETROS}
+    \vspace{0.15cm}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Função de transferência canônica
+        \begin{column}{0.46\textwidth}
+            {\small\color{texto}%
+            Muitos processos térmicos, hidráulicos e elétricos são representados pela forma padrão de 1ª ordem:\\[0.25cm]
+            \[
+                G(s) = \frac{K}{\tau s + 1}
+            \]
+            \vspace{0.15cm}%
+            Para uma entrada em degrau unitário, a resposta temporal é exponencial e \textbf{não apresenta sobressinal}:
+            \[
+                y(t) = K\left(1 - e^{-t/\tau}\right), \quad t \ge 0
+            \]
+            }
+        \end{column}
+
+        % Coluna Direita: Significado físico de K e tau
+        \begin{column}{0.50\textwidth}
+            {\small\color{texto}%
+            \textbf{\color{azulMarinho}Parâmetros fundamentais:}\\[0.18cm]
+            $\bullet$ \textbf{Ganho estático ($K$):} define o valor final atingido pela saída em regime permanente ($y(\infty) = K$).\\[0.26cm]
+            $\bullet$ \textbf{Constante de tempo ($\tau$):} mede a velocidade de resposta do sistema:\\[0.14cm]
+            \hspace{0.3cm}-- Em $t = \tau$, a saída atinge \textbf{63,2\%} de $K$;\\[0.10cm]
+            \hspace{0.3cm}-- Em $t \approx 4\tau$, atinge \textbf{98,2\%} (tempo de acomodação $t_s$);\\[0.10cm]
+            \hspace{0.3cm}-- Quanto menor $\tau$, mais rápida é a resposta.
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 18 - SISTEMAS DE 1ª ORDEM (CÓDIGO E GRÁFICO)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{MODELAGEM E ANÁLISE TRANSITÓRIA}
+    \subtituloSlide{SISTEMAS DE 1ª ORDEM: SIMULAÇÃO NO MATLAB}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Código exato da apostila organizado em caixa limpa
+        \begin{column}{0.49\textwidth}
+            {\small\color{texto}%
+            Resposta ao degrau de $G_1(s) = \frac{1}{\tau s + 1}$ para $\tau \in \{0{,}5;\; 1;\; 2\}\text{ s}$:\\[0.18cm]
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.08cm}
+                    {\scriptsize\ttfamily\color{azulSecundario}%
+                    tau = [0.5 1 2];\\[0.06cm]
+                    hold on\\[0.06cm]
+                    for k = 1:numel(tau)\\[0.06cm]
+                    \hspace*{0.35cm}step(tf(1, [tau(k) 1])) {\color{texto}\% 1/(tau*s + 1)}\\[0.06cm]
+                    end\\[0.06cm]
+                    hold off; grid on\\[0.06cm]
+                    legend(\textquotesingle\textbackslash tau = 0,5\textquotesingle, \textquotesingle\textbackslash tau = 1\textquotesingle, \textquotesingle\textbackslash tau = 2\textquotesingle)
+                    }
+                    \vspace{0.08cm}
+                \end{minipage}%
+            }\\[0.22cm]
+            \textbf{\color{azulMarinho}Observação:}\\[0.06cm]
+            Todas as curvas convergem para \textbf{1} ($K = 1$), porém com tempos de acomodação distintos ($t_s \approx 2\text{ s},\; 4\text{ s}\text{ e } 8\text{ s}$).
+            }
+        \end{column}
+
+        % Coluna Direita: Figura fig05_primeira_ordem.png
+        \begin{column}{0.47\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig05_primeira_ordem.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 14:} Resposta ao degrau de sistemas de 1ª ordem para diferentes valores de $\tau$.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 19 - SISTEMAS DE 2ª ORDEM (MODELO E REGIMES)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\begin{frame}[t]{MODELAGEM E ANÁLISE TRANSITÓRIA}
+    \subtituloSlide{SISTEMAS DE 2ª ORDEM: MODELO E AMORTECIMENTO}
+    \vspace{0.10cm}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Forma canônica e parâmetros
+        \begin{column}{0.46\textwidth}
+            {\small\color{texto}%
+            A forma padrão de um sistema de 2ª ordem é:
+            \[
+                G(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}
+            \]
+            \vspace{0.10cm}%
+            $\bullet$ $\omega_n$: \textbf{frequência natural não amortecida} ($\text{rad/s}$) — define a escala de velocidade;\\[0.16cm]
+            $\bullet$ $\zeta$: \textbf{fator de amortecimento} — determina o formato oscilatório da resposta.
+            }
+        \end{column}
+
+        % Coluna Direita: Classificação pelo fator de amortecimento zeta
+        \begin{column}{0.50\textwidth}
+            {\small\color{texto}%
+            \textbf{\color{azulMarinho}Regimes de resposta ($\zeta \ge 0$):}\\[0.16cm]
+            $\bullet$ \textbf{$\zeta = 0$ (Não amortecido):} oscilação sustentada com amplitude constante;\\[0.14cm]
+            $\bullet$ \textbf{$0 < \zeta < 1$ (Subamortecido):} oscila com sobressinal antes de estabilizar (caso mais comum);\\[0.14cm]
+            $\bullet$ \textbf{$\zeta = 1$ (Criticamente amortecido):} resposta mais rápida possível sem oscilação;\\[0.14cm]
+            $\bullet$ \textbf{$\zeta > 1$ (Superamortecido):} resposta lenta e sem sobressinal.
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 20 - SISTEMAS DE 2ª ORDEM (CÓDIGO E GRÁFICO)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{MODELAGEM E ANÁLISE TRANSITÓRIA}
+    \subtituloSlide{SISTEMAS DE 2ª ORDEM: INFLUÊNCIA DE $\zeta$}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Código exato e resultado esperado da apostila
+        \begin{column}{0.49\textwidth}
+            {\small\color{texto}%
+            Mantendo $\omega_n = \sqrt{10}\text{ rad/s}$ e variando $\zeta$:\\[0.12cm]
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.05cm}
+                    {\scriptsize\ttfamily\color{azulSecundario}%
+                    wn = sqrt(10);\\[0.02cm]
+                    zeta = [0.2 0.474 1];\\[0.02cm]
+                    hold on\\[0.02cm]
+                    for k = 1:numel(zeta)\\[0.02cm]
+                    \hspace*{0.30cm}step(tf(wn\textasciicircum 2, [1 2*zeta(k)*wn wn\textasciicircum 2]))\\[0.02cm]
+                    end\\[0.02cm]
+                    hold off; grid on\\[0.02cm]
+                    legend(\textquotesingle\textbackslash zeta = 0,2\textquotesingle, \textquotesingle\textbackslash zeta = 0,474\textquotesingle, \textquotesingle\textbackslash zeta = 1\textquotesingle)
+                    }
+                    \vspace{0.05cm}
+                \end{minipage}%
+            }\\[0.14cm]
+            \textbf{\color{azulMarinho}Resultado esperado:}\\[0.04cm]
+            {\footnotesize Com $\zeta = 0{,}2$, sobressinal de \textbf{52,7\%}; com $\zeta = 0{,}474$, \textbf{18,4\%}; com $\zeta = 1$, \textbf{sem sobressinal}.}
+            }
+        \end{column}
+
+        % Coluna Direita: Figura fig05_segunda_ordem_zeta.png
+        \begin{column}{0.47\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig05_segunda_ordem_zeta.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 15:} Efeito do coeficiente de amortecimento na resposta ao degrau.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 21 - INDICADORES DA RESPOSTA E STEPINFO
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{MODELAGEM E ANÁLISE TRANSITÓRIA}
+    \subtituloSlide{INDICADORES DA RESPOSTA (CRITÉRIO DE 2\%)}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Fórmulas teóricas e comando stepinfo ampliado
+        \begin{column}{0.53\textwidth}
+            {\small\color{texto}%
+            Para $0 < \zeta < 1$, os indicadores teóricos são:
+            \[
+                \omega_d = \omega_n\sqrt{1 - \zeta^2}, \qquad t_p = \frac{\pi}{\omega_d},
+            \]
+            \vspace{-0.22cm}%
+            \[
+                M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}} \times 100\%, \qquad t_s \approx \frac{4}{\zeta\omega_n}.
+            \]
+            \vspace{-0.10cm}%
+            No MATLAB, \texttt{\color{azulSecundario}stepinfo} calcula direto da curva:\\[0.14cm]
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.08cm}
+                    {\footnotesize\ttfamily\color{azulSecundario}%
+                    info = stepinfo(G, \textquotesingle SettlingTimeThreshold\textquotesingle, 0.02)
+                    }
+                    \vspace{0.08cm}
+                \end{minipage}%
+            }
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 16 da apostila (fig05_stepinfo.png)
+        \begin{column}{0.43\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig05_stepinfo.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 16:} Saída do comando \texttt{stepinfo} na \textit{Command Window}.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 22 - COMPARAÇÃO TEORIA X STEPINFO (TABELA 2)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{MODELAGEM E ANÁLISE TRANSITÓRIA}
+    \subtituloSlide{COMPARAÇÃO ENTRE TEORIA E STEPINFO}
+    \vspace{0.10cm}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Tabela 2 da apostila
+        \begin{column}{0.54\textwidth}
+            \centering
+            {\small\color{texto} {\bfseries\color{azulMarinho}Tabela 1:} Indicadores da resposta ao degrau de $G(s)$.}\\[0.18cm]
+            {\small
+            \renewcommand{\arraystretch}{1.25}
+            \begin{tabular}{lcc}
+                \hline
+                \textbf{\color{azulMarinho}Indicador} & \textbf{\color{azulMarinho}Teoria} & \textbf{\color{azulMarinho}\texttt{stepinfo}} \\
+                \hline
+                Tempo de subida (10\% a 90\%) & --- & 0,503 s \\
+                Tempo de pico $t_p$ & 1,128 s & 1,136 s \\
+                Sobressinal $M_p$ & 18,4\% & 18,40\% \\
+                Tempo de acomodação $t_s$ (2\%) & 2,67 s & 2,61 s \\
+                \hline
+            \end{tabular}
+            }
+        \end{column}
+
+        % Coluna Direita: Explicação da apostila
+        \begin{column}{0.42\textwidth}
+            {\small\color{texto}%
+            \textbf{\color{azulMarinho}Análise dos resultados:}\\[0.14cm]
+            $\bullet$ O tempo de acomodação $t_s$ é o instante a partir do qual a resposta permanece dentro de \textbf{$\pm 2\%$} do valor final.\\[0.20cm]
+            $\bullet$ A pequena diferença entre os valores teóricos e o \texttt{\color{azulSecundario}stepinfo} é esperada: a fórmula de $t_s$ é uma aproximação, e o MATLAB mede diretamente sobre a curva simulada.
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 23 - MENU CHARACTERISTICS NO GRÁFICO
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\begin{frame}[t]{MODELAGEM E ANÁLISE TRANSITÓRIA}
+    \subtituloSlide{INDICADORES SOBRE A CURVA (CHARACTERISTICS)}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Passo a passo da apostila
+        \begin{column}{0.46\textwidth}
+            {\small\color{texto}%
+            Também é possível visualizar esses indicadores diretamente sobre a curva:\\[0.22cm]
+            \textbf{1.} Com o gráfico da resposta aberto, clique com o \textbf{botão direito} na curva;\\[0.16cm]
+            \textbf{2.} Escolha \textbf{Characteristics} e marque \textbf{Peak Response}, \textbf{Rise Time} e \textbf{Settling Time};\\[0.16cm]
+            \textbf{3.} Clique em cada ponto marcado para exibir o valor correspondente.
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 17 da apostila (fig05_characteristics.png)
+        \begin{column}{0.50\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig05_characteristics.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 17:} Menu \textit{Characteristics} e pontos marcados sobre a curva de $G(s)$.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}

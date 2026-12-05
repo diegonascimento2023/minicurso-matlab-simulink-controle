@@ -1,0 +1,371 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\setbeamersize{
+    text margin left=0.65cm,
+    text margin right=0.65cm
+}
+
+% !TeX root = main.tex
+% ============================================================
+% PREAMBULO - MINICURSO MATLAB/SIMULINK
+% Sistemas de Controle I - UFERSA
+% Compilador: pdfLaTeX
+% ============================================================
+
+% ------------------------------------------------------------
+% CLASSE E FORMATO
+% ------------------------------------------------------------
+% ------------------------------------------------------------
+% IDIOMA E CODIFICACAO
+% ------------------------------------------------------------
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ------------------------------------------------------------
+% MATEMATICA
+% ------------------------------------------------------------
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{siunitx}
+
+\sisetup{
+    output-decimal-marker = {,},
+    per-mode = symbol
+}
+
+% ------------------------------------------------------------
+% FIGURAS E TABELAS
+% ------------------------------------------------------------
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+
+\graphicspath{
+    {figuras/}
+    {figuras/graficos/}
+    {figuras/simulink/}
+    {figuras/ilustracoes/}
+}
+
+% ------------------------------------------------------------
+% GRAFICOS E DIAGRAMAS
+% ------------------------------------------------------------
+
+\usepackage{tikz}
+\usetikzlibrary{
+    arrows.meta,
+    positioning,
+    shapes.geometric,
+    calc,
+    fit,
+    backgrounds
+}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ------------------------------------------------------------
+% CODIGO MATLAB
+% ------------------------------------------------------------
+
+\usepackage{listings}
+
+% ------------------------------------------------------------
+% CAIXAS COLORIDAS
+% ------------------------------------------------------------
+
+\usepackage[most]{tcolorbox}
+
+% ------------------------------------------------------------
+% LINKS
+% ------------------------------------------------------------
+
+\usepackage{hyperref}
+
+% ============================================================
+% IDENTIDADE VISUAL
+% ============================================================
+
+% Azul-marinho da arte de divulgação
+\definecolor{azulMarinho}{HTML}{07182D}
+
+% Azul principal
+\definecolor{azulPrincipal}{HTML}{078FE8}
+
+% Azul secundário
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+% Azul muito claro
+\definecolor{azulClaro}{HTML}{EAF4FC}
+
+% Fundo dos slides
+\definecolor{fundo}{HTML}{FFFFFF}
+
+% Texto
+\definecolor{texto}{HTML}{263445}
+
+% Verde - resultados
+\definecolor{verdeResultado}{HTML}{27834A}
+\definecolor{verdeClaro}{HTML}{E8F5EB}
+
+% Azul - dicas
+\definecolor{azulDica}{HTML}{1765A3}
+\definecolor{azulDicaClaro}{HTML}{E8F2FC}
+
+% Laranja - atenção
+\definecolor{laranjaAtencao}{HTML}{D98216}
+\definecolor{laranjaClaro}{HTML}{FFF1DF}
+
+% Cinza para elementos secundários
+\definecolor{cinzaClaro}{HTML}{F2F4F7}
+\definecolor{cinzaTexto}{HTML}{687586}
+
+% ============================================================
+% CONFIGURACAO DO BEAMER
+% ============================================================
+
+\usetheme{default}
+\usecolortheme{default}
+
+% Retirar elementos de navegação padrão
+\setbeamertemplate{navigation symbols}{}
+
+% Margens dos slides
+\setbeamersize{
+    text margin left=0.65cm,
+    text margin right=0.65cm
+}
+
+% Fundo branco
+\setbeamercolor{background canvas}{
+    bg=fundo
+}
+
+% Cores gerais
+\setbeamercolor{normal text}{
+    fg=texto,
+    bg=fundo
+}
+
+\setbeamercolor{structure}{
+    fg=azulPrincipal
+}
+
+% Títulos dos slides
+\setbeamercolor{frametitle}{
+    fg=azulMarinho,
+    bg=fundo
+}
+
+\setbeamerfont{frametitle}{
+    size=\Large,
+    series=\bfseries
+}
+
+\setbeamertemplate{frametitle}{
+    \vspace{0.18cm}
+    \insertframetitle
+    \par
+    \vspace{0.08cm}
+    {\color{azulPrincipal}\rule{\textwidth}{1.2pt}}
+    \vspace{0.12cm}
+}
+
+% Títulos de seções
+\setbeamercolor{title}{
+    fg=azulMarinho
+}
+
+\setbeamerfont{title}{
+    size=\LARGE,
+    series=\bfseries
+}
+
+% Listas
+\setbeamercolor{itemize item}{
+    fg=azulPrincipal
+}
+
+\setbeamercolor{itemize subitem}{
+    fg=azulSecundario
+}
+
+\setbeamertemplate{itemize item}{
+    \raise0.2ex\hbox{\small$\blacktriangleright$}
+}
+
+\setbeamertemplate{itemize subitem}{
+    \raise0.2ex\hbox{\scriptsize$\bullet$}
+}
+
+% Remover símbolos de navegação e personalizar rodapé
+\setbeamertemplate{footline}{
+    \leavevmode
+    \hbox{
+        \begin{beamercolorbox}[
+            wd=.82\paperwidth,
+            ht=2.8ex,
+            dp=1.2ex,
+            leftskip=0.65cm
+        ]{author in head/foot}
+
+            \color{cinzaTexto}
+            \scriptsize
+            MATLAB/Simulink | Sistemas de Controle I
+            \hspace{0.2cm}
+            \textcolor{azulPrincipal}{\textbullet}
+            \hspace{0.2cm}
+            UFERSA
+
+        \end{beamercolorbox}
+
+        \begin{beamercolorbox}[
+            wd=.18\paperwidth,
+            ht=2.8ex,
+            dp=1.2ex,
+            center
+        ]{date in head/foot}
+
+            \color{azulMarinho}
+            \scriptsize
+            \insertframenumber
+
+        \end{beamercolorbox}
+    }
+}
+
+% ============================================================
+% AMBIENTES DE DESTAQUE
+% ============================================================
+
+% RESULTADO - VERDE
+
+\newtcolorbox{resultado}{
+    enhanced,
+    colback=verdeClaro,
+    colframe=verdeResultado,
+    boxrule=0.8pt,
+    arc=2mm,
+    left=2mm,
+    right=2mm,
+    top=1.5mm,
+    bottom=1.5mm,
+    title=\textbf{Resultado},
+    coltitle=white,
+    colbacktitle=verdeResultado,
+    fonttitle=\small
+}
+
+% DICA - AZUL
+
+\newtcolorbox{dica}{
+    enhanced,
+    colback=azulDicaClaro,
+    colframe=azulDica,
+    boxrule=0.8pt,
+    arc=2mm,
+    left=2mm,
+    right=2mm,
+    top=1.5mm,
+    bottom=1.5mm,
+    title=\textbf{Dica},
+    coltitle=white,
+    colbacktitle=azulDica,
+    fonttitle=\small
+}
+
+% ATENCAO - LARANJA
+
+\newtcolorbox{atencao}{
+    enhanced,
+    colback=laranjaClaro,
+    colframe=laranjaAtencao,
+    boxrule=0.8pt,
+    arc=2mm,
+    left=2mm,
+    right=2mm,
+    top=1.5mm,
+    bottom=1.5mm,
+    title=\textbf{Atenção},
+    coltitle=white,
+    colbacktitle=laranjaAtencao,
+    fonttitle=\small
+}
+
+% ============================================================
+% CONFIGURACAO DE CODIGO MATLAB
+% ============================================================
+
+\lstdefinelanguage{Matlab}{
+    keywords={
+        clear,clc,close,all,tf,step,stepinfo,
+        feedback,pole,zero,pzmap,dcgain,
+        c2d,ss,linmod,figure,plot,grid,
+        xlabel,ylabel,title,legend,hold,on,off
+    },
+    sensitive=true,
+    comment=[l]\%,
+    string=[m]'
+}
+
+\lstdefinestyle{matlab}{
+    language=Matlab,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{azulSecundario}\bfseries,
+    commentstyle=\color{verdeResultado}\itshape,
+    stringstyle=\color{laranjaAtencao},
+    numbers=none,
+    frame=single,
+    rulecolor=\color{azulClaro},
+    backgroundcolor=\color{cinzaClaro},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    keepspaces=true,
+    columns=fullflexible,
+    aboveskip=0.3cm,
+    belowskip=0.3cm
+}
+
+% ============================================================
+% CONFIGURACAO DE FIGURAS
+% ============================================================
+
+\setbeamertemplate{caption}[numbered]
+
+\setbeamerfont{caption}{
+    size=\scriptsize
+}
+
+% ============================================================
+% INFORMACOES DO DOCUMENTO
+% ============================================================
+
+\title{MATLAB/Simulink aplicados a Sistemas de Controle}
+
+\subtitle{Minicurso -- Sistemas de Controle I}
+
+\author{
+    Diego Nascimento de Oliveira
+    \and Douglas Patrick Cardozo Freitas
+    \and Paulo Henrique Medeiros da Silva
+}
+
+\institute{
+    Universidade Federal Rural do Semi-Árido\\
+    Centro Multidisciplinar de Pau dos Ferros
+}
+
+\date{10 de dezembro de 2026}
+
+% ============================================================
+% FIM DO PREAMBULO
+% ============================================================

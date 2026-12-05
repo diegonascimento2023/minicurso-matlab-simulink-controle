@@ -1,0 +1,360 @@
+% ------------------------------------------------
+% SLIDE 24 - POLOS, ZEROS E MAPA PZMAP
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{ESTABILIDADE E ERRO EM REGIME PERMANENTE}
+    \subtituloSlide{POLOS, ZEROS E CRITÉRIO DE ESTABILIDADE}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Conceito, código exato e resultado esperado
+        \begin{column}{0.50\textwidth}
+            {\footnotesize\color{texto}%
+            \textbf{Polos} são raízes do denominador e \textbf{zeros} são raízes do numerador. Um sistema contínuo é:\\[0.08cm]
+            $\bullet$ \textbf{Estável:} todos os polos com parte real negativa;\\[0.04cm]
+            $\bullet$ \textbf{Marginalmente Estável:} polos no eixo imaginário;\\[0.04cm]
+            $\bullet$ \textbf{Instável:} algum polo com parte real positiva.\\[0.12cm]
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.04cm}
+                    {\scriptsize\ttfamily\color{azulSecundario}%
+                    pole(G) {\color{texto}\% polos de G(s)}\\[0.02cm]
+                    zero(G) {\color{texto}\% zeros de G(s)}\\[0.02cm]
+                    pzmap(G) {\color{texto}\% mapa de polos e zeros}
+                    }
+                    \vspace{0.04cm}
+                \end{minipage}%
+            }\\[0.12cm]
+            \textbf{\color{azulMarinho}Resultado esperado:} polos em $-1{,}5 \pm j\,2{,}78$ ($\times$ à esquerda do eixo imaginário) e sem zeros $\Rightarrow$ \textbf{estável}.
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 18 da apostila (fig06_pzmap.png)
+        \begin{column}{0.46\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig06_pzmap.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 18:} Mapa de polos e zeros de $G(s)$.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 25 - SIMULAÇÃO COMPARATIVA DE ESTABILIDADE
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{ESTABILIDADE E ERRO EM REGIME PERMANENTE}
+    \subtituloSlide{RESPOSTA AO DEGRAU NOS TRÊS REGIMES}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Código exato da apostila
+        \begin{column}{0.51\textwidth}
+            {\small\color{texto}%
+            Comparação da resposta ao degrau dos três sistemas no MATLAB:\\[0.16cm]
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.06cm}
+                    {\scriptsize\ttfamily\color{azulSecundario}%
+                    G1 = tf(1, [1 3 10]);\\[0.03cm]
+                    G2 = tf(1, [1 0 4]);\\[0.03cm]
+                    G3 = tf(1, [1 -1 4]);\\[0.06cm]
+                    subplot(3,1,1); step(G1, 10);\\[0.02cm]
+                    \hspace*{0.30cm}title(\textquotesingle Estavel\textquotesingle)\\[0.04cm]
+                    subplot(3,1,2); step(G2, 10);\\[0.02cm]
+                    \hspace*{0.30cm}title(\textquotesingle Marginalmente estavel\textquotesingle)\\[0.04cm]
+                    subplot(3,1,3); step(G3, 10);\\[0.02cm]
+                    \hspace*{0.30cm}title(\textquotesingle Instavel\textquotesingle)
+                    }
+                    \vspace{0.06cm}
+                \end{minipage}%
+            }
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 19 da apostila (fig06_comparacao_estabilidade.png)
+        \begin{column}{0.45\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig06_comparacao_estabilidade.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 19:} Respostas ao degrau de um sistema estável, um marginal e um instável.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 26 - EXEMPLOS DE ESTABILIDADE (TABELA 2)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\begin{frame}[t]{ESTABILIDADE E ERRO EM REGIME PERMANENTE}
+    \subtituloSlide{COMPARAÇÃO DOS CASOS DE ESTABILIDADE}
+    \vspace{0.15cm}
+    \centering
+    {\small\color{texto} {\bfseries\color{azulMarinho}Tabela 2:} Exemplos de estabilidade para sistemas de segunda ordem.}\\[0.22cm]
+    {\small
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{lccc}
+        \hline
+        \textbf{\color{azulMarinho}Sistema} & \textbf{\color{azulMarinho}Polos} & \textbf{\color{azulMarinho}Comportamento} & \textbf{\color{azulMarinho}Classificação} \\
+        \hline
+        $1/(s^2 + 3s + 10)$ & $-1{,}5 \pm j\,2{,}78$ & oscilação que decai & estável \\
+        $1/(s^2 + 4)$ & $\pm j\,2$ & oscilação constante & marginal \\
+        $1/(s^2 - s + 4)$ & $0{,}5 \pm j\,1{,}94$ & oscilação que cresce & instável \\
+        \hline
+    \end{tabular}
+    }
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 27 - MALHA FECHADA E ERRO EM REGIME (TEORIA)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\begin{frame}[t]{ESTABILIDADE E ERRO EM REGIME PERMANENTE}
+    \subtituloSlide{MALHA FECHADA E ERRO EM REGIME: EQUACIONAMENTO}
+    \vspace{0.25cm}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Função de transferência em malha fechada
+        \begin{column}{0.47\textwidth}
+            {\small\color{texto}%
+            Com realimentação negativa unitária, a função de transferência de malha fechada é $T(s) = \dfrac{G(s)}{1 + G(s)}$, isto é:
+            \[
+                T(s) = \frac{10}{s^2 + 3s + 20}
+            \]
+
+            \vspace{0.15cm}
+            Note que o fechamento da malha altera a dinâmica do sistema (o termo constante do denominador passa de $10$ para $20$).
+            }
+        \end{column}
+
+        % Coluna Direita: Erro em regime permanente e constante Kp
+        \begin{column}{0.49\textwidth}
+            {\small\color{texto}%
+            Para uma entrada em degrau unitário, o erro em regime permanente é dado por:
+            \[
+                e_{ss} = \frac{1}{1 + K_p}, \qquad K_p = \lim_{s \to 0} G(s) = 1
+            \]
+
+            \vspace{0.08cm}
+            Logo:
+            \[
+                e_{ss} = \frac{1}{2} = 0{,}5
+            \]
+
+            \vspace{0.08cm}
+            Ou seja, a saída em malha fechada se estabiliza em \textbf{0,5}, e não em \textbf{1}.
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 28 - MALHA FECHADA E ERRO EM REGIME (MATLAB)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{ESTABILIDADE E ERRO EM REGIME PERMANENTE}
+    \subtituloSlide{MALHA FECHADA E ERRO EM REGIME: SIMULAÇÃO}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Código MATLAB e resultado esperado da apostila
+        \begin{column}{0.51\textwidth}
+            {\footnotesize\color{texto}%
+            Conferindo no MATLAB:\\[0.14cm]
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.06cm}
+                    {\footnotesize\ttfamily\color{azulSecundario}%
+                    T = feedback(G, 1); {\color{texto}\% malha fechada}\\[0.04cm]
+                    ess = 1 - dcgain(T) {\color{texto}\% erro em regime}\\[0.04cm]
+                    pole(T) {\color{texto}\% polos da malha fechada}\\[0.04cm]
+                    step(G, T); grid on\\[0.04cm]
+                    legend(\textquotesingle Malha aberta\textquotesingle, \textquotesingle Malha fechada\textquotesingle)
+                    }
+                    \vspace{0.06cm}
+                \end{minipage}%
+            }\\[0.22cm]
+            \textbf{\color{azulMarinho}Resultado esperado:}\\[0.10cm]
+            $\bullet$ $e_{ss} = 0{,}5$ e polos em $-1{,}5 \pm j\,4{,}21$ (\textbf{estável}); com $\zeta \approx 0{,}335$, o sobressinal sobe para $\approx 33\%$ (pico $\approx 0{,}66$).\\[0.10cm]
+            $\bullet$ Sem ação integral, a realimentação unitária reduz o ganho de regime de $1$ para $K_p/(1 + K_p) = 0{,}5$.
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 20 da apostila (fig06_malha_aberta_fechada.png)
+        \begin{column}{0.45\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig06_malha_aberta_fechada.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 20:} Malha aberta e malha fechada: valores finais em $1$ e $0{,}5$.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 29 - MODELO COM REALIMENTAÇÃO NO SIMULINK (DIAGRAMA)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\begin{frame}[t]{ESTABILIDADE E ERRO EM REGIME PERMANENTE}
+    \subtituloSlide{MODELO COM REALIMENTAÇÃO NO SIMULINK}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Passo a passo da apostila
+        \begin{column}{0.48\textwidth}
+            {\footnotesize\color{texto}%
+            Abra \texttt{\color{azulSecundario}malha\_aberta.slx}, salve uma cópia como \texttt{\color{azulSecundario}malha\_fechada.slx} e:\\[0.14cm]
+            \textbf{1.} Adicione um bloco \textbf{Sum} (\textit{Math Operations}) e defina \textit{List of signs} igual a \texttt{\color{azulSecundario}|+-};\\[0.10cm]
+            \textbf{2.} Ligue o \textbf{Step} à entrada positiva do \textbf{Sum} e a saída do \textbf{Sum} ao \textbf{Transfer Fcn};\\[0.10cm]
+            \textbf{3.} Leve a saída do \textbf{Transfer Fcn} ao \textbf{Scope} e ramifique de volta à entrada negativa do \textbf{Sum} (arraste segurando \textbf{Ctrl});\\[0.10cm]
+            \textbf{4.} Rode a simulação com \textit{Stop time} igual a \textbf{10}.
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 21 da apostila (fig06_diagrama_malha_fechada.png)
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig06_diagrama_malha_fechada.png}\\[0.10cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 21:} Diagrama de blocos em malha fechada no Simulink.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 30 - SAÍDA NO SCOPE
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\begin{frame}[t]{ESTABILIDADE E ERRO EM REGIME PERMANENTE}
+    \subtituloSlide{RESULTADO NO SCOPE}
+    \begin{columns}[T,onlytextwidth]
+        % Coluna Esquerda: Resultado esperado alinhado ao topo real
+        \begin{column}{0.48\textwidth}
+            \vspace{0.10cm}
+            {\small\color{texto}%
+            \textbf{\color{azulMarinho}Resultado esperado:}\\[0.14cm]
+            O \textbf{Scope} mostra a saída se estabilizando em \textbf{0,5}, com pico próximo de \textbf{0,66}, igual à simulação por script. A diferença entre o degrau (valor $1$) e o valor final é o erro em regime permanente.
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 22 da apostila (fig06_scope_malha_fechada.png)
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig06_scope_malha_fechada.png}\\[0.10cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 22:} Saída da malha fechada no \textit{Scope}.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 31 - SIMPLIFICAÇÃO DE BLOCOS COM LINMOD (MODELO)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{ESTABILIDADE E ERRO EM REGIME PERMANENTE}
+    \subtituloSlide{SIMPLIFICAÇÃO DE BLOCOS COM LINMOD}
+    \begin{columns}[T,onlytextwidth]
+        % Coluna Esquerda: Procedimento em 3 passos e equação com H = 2
+        \begin{column}{0.48\textwidth}
+            {\footnotesize\color{texto}%
+            A função \texttt{\color{azulSecundario}linmod} lê um modelo salvo e devolve o sistema linearizado em espaço de estados $(A, B, C, D)$:\\[0.12cm]
+            \textbf{1.} Desenhe o sistema usando \textbf{In1} (\textit{Sources}) e \textbf{Out1} (\textit{Sinks}) no lugar do \textbf{Step} e do \textbf{Scope};\\[0.08cm]
+            \textbf{2.} Salve o modelo na pasta do script como \texttt{\color{azulSecundario}ex1\_linmod.slx};\\[0.08cm]
+            \textbf{3.} Chame \texttt{\color{azulSecundario}linmod} com o nome do modelo, sem a extensão.\\[0.08cm]
+            Com realimentação não unitária ($H = 2$ via bloco \textbf{Gain}):
+            \[
+                T(s) = \frac{G(s)}{1 + G(s)H} = \frac{10}{s^2 + 3s + 30}
+            \]
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 23 e Dica de orientação de bloco
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=2.55cm, keepaspectratio]{fig06_diagrama_linmod.png}\\[0.06cm]
+            {\footnotesize\color{texto} {\bfseries\color{azulMarinho}Figura 23:} Modelo \texttt{ex1\_linmod}: realimentação com ganho $H = 2$, com \texttt{In1} e \texttt{Out1}.}\\[0.14cm]
+            \raggedright
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.05cm}
+                    {\footnotesize\color{texto}%
+                    \textbf{\color{azulMarinho}Dica:} O \textbf{Gain} nasce apontando para a direita. Use \textbf{Flip Block} (\textbf{Ctrl+I}) para inverter entrada/saída e \textbf{Ctrl+R} para girar em $90^\circ$ (\textit{Rotate \& Flip} ou aba \textit{Format}).
+                    }
+                    \vspace{0.05cm}
+                \end{minipage}%
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 32 - EXTRAÇÃO DA FUNÇÃO DE TRANSFERÊNCIA NO MATLAB
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{ESTABILIDADE E ERRO EM REGIME PERMANENTE}
+    \subtituloSlide{EXTRAÇÃO DA FUNÇÃO DE TRANSFERÊNCIA COM LINMOD}
+    \begin{columns}[T,onlytextwidth]
+        % Coluna Esquerda: Código MATLAB e Resultado esperado
+        \begin{column}{0.53\textwidth}
+            {\footnotesize\color{texto}%
+            Extraindo o modelo linearizado no MATLAB:\\[0.20cm]
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.08cm}
+                    {\footnotesize\ttfamily\color{azulSecundario}%
+                    [A,B,C,D] = linmod(\textquotesingle ex1\_linmod\textquotesingle);\\[0.03cm]
+                    sys = ss(A,B,C,D); {\color{texto}\% espaço de estados}\\[0.03cm]
+                    tf(sys) {\color{texto}\% FT equivalente}\\[0.03cm]
+                    [num,den] = ss2tf(A,B,C,D);
+                    }
+                    \vspace{0.06cm}
+                \end{minipage}%
+            }\\[0.3cm]
+            \textbf{\color{azulMarinho}Resultado esperado:}\\[0.12cm]
+            O MATLAB mostra $\dfrac{10}{s^2 + 3s + 30}$ (mesmo resultado de \texttt{\color{azulSecundario}feedback(G,2)}), e \texttt{\color{azulSecundario}num} e \texttt{\color{azulSecundario}den} saem como \texttt{[10]} e \texttt{[1 3 30]}.
+            }
+        \end{column}
+
+        % Coluna Direita: Quadro de Atenção da apostila
+        \begin{column}{0.43\textwidth}
+            \vspace{0.34cm}
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.10cm}
+                    {\footnotesize\color{texto}%
+                    \textbf{\color{azulMarinho}Atenção:}\\[0.08cm]
+                    $\bullet$ A pasta atual do MATLAB (\textit{Current Folder}) deve ser a mesma pasta onde o modelo \texttt{\color{azulSecundario}.slx} foi salvo.\\[0.10cm]
+                    $\bullet$ Sem os blocos \textbf{In1} e \textbf{Out1}, o sistema devolvido por \texttt{\color{azulSecundario}linmod} não tem entrada nem saída.
+                    }
+                    \vspace{0.10cm}
+                \end{minipage}%
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+}

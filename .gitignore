@@ -19,3 +19,7 @@ slprj/
 # Sistema
 .DS_Store
 Thumbs.db
+
+*.nav
+*.snm
+*.vrb

@@ -1,0 +1,329 @@
+% ------------------------------------------------
+% SLIDE 33 - INTRODUÇÃO AO CONTROLE DIGITAL E AMOSTRAGEM (7.1)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{SISTEMAS DE CONTROLE DIGITAL}
+    \subtituloSlide{AMOSTRAGEM E PERÍODO DE AMOSTRAGEM}
+    \vspace{0.15cm}
+    \begin{columns}[T,onlytextwidth]
+        % Coluna Esquerda: Fluxo do controlador digital e definições
+        \begin{column}{0.48\textwidth}
+            {\small\color{texto}%
+            Em um controlador digital, os sinais são \textbf{amostrados} a intervalos regulares, \textbf{processados} por um computador e \textbf{reconstruídos} para atuar na planta.\\[0.24cm]
+            $\bullet$ \textbf{Período de amostragem ($T_s$):} intervalo de tempo entre duas amostras consecutivas.\\[0.14cm]
+            $\bullet$ \textbf{Frequência de amostragem:}
+            \[
+                f_s = \frac{1}{T_s}
+            \]
+            Quanto maior $T_s$, menos informação do sinal é capturada.
+            }
+        \end{column}
+
+        % Coluna Direita: Exemplo numérico na planta comum
+        \begin{column}{0.48\textwidth}
+            {\small\color{texto}%
+            \textbf{\color{azulMarinho}Exemplo na planta comum:}\\[0.12cm]
+            A oscilação possui frequência amortecida $\omega_d \approx 2{,}78\text{ rad/s}$, correspondendo a um período de oscilação de cerca de \textbf{2,26 s}.\\[0.22cm]
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.10cm}
+                    {\footnotesize\color{texto}%
+                    \textbf{\color{azulMarinho}Resolução por período de oscilação:}\\[0.10cm]
+                    $\bullet$ Para $T_s = 0{,}1\text{ s}$: cerca de \textbf{22 amostras} por oscilação;\\[0.08cm]
+                    $\bullet$ Para $T_s = 0{,}5\text{ s}$: apenas cerca de \textbf{4,5 amostras} por oscilação.
+                    }
+                    \vspace{0.10cm}
+                \end{minipage}%
+            }
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 34 - DISCRETIZAÇÃO POR ZOH (CÓDIGO E SAÍDA)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{SISTEMAS DE CONTROLE DIGITAL}
+    \subtituloSlide{DISCRETIZAÇÃO POR ZOH: COMANDO C2D}
+    \begin{columns}[T,onlytextwidth]
+        % Coluna Esquerda: Conceito de ZOH e código MATLAB
+        \begin{column}{0.49\textwidth}
+            \vspace{0.10cm}
+            {\small\color{texto}%
+            O segurador de ordem zero (\textbf{ZOH}, \textit{zero-order hold}) mantém o valor de cada amostra constante até a amostra seguinte.\\[0.18cm]
+            A planta discretizada por ZOH é obtida com \texttt{\color{azulSecundario}c2d}:\\[0.14cm]
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.06cm}
+                    {\scriptsize\ttfamily\color{azulSecundario}%
+                    Ts1 = 0.1; Ts2 = 0.5;\\[0.04cm]
+                    Gd1 = c2d(G, Ts1, \textquotesingle zoh\textquotesingle) {\color{texto}\% Ts = 0,1 s}\\[0.04cm]
+                    Gd2 = c2d(G, Ts2, \textquotesingle zoh\textquotesingle) {\color{texto}\% Ts = 0,5 s}
+                    }
+                    \vspace{0.06cm}
+                \end{minipage}%
+            }
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 24 da apostila (fig07_discretizacao.png)
+        \begin{column}{0.47\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig07_discretizacao.png}\\[0.10cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 24:} Funções de transferência discretas obtidas com \texttt{c2d}.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 35 - FUNÇÕES DE TRANSFERÊNCIA DISCRETAS OBTIDAS
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{SISTEMAS DE CONTROLE DIGITAL}
+    \subtituloSlide{DISCRETIZAÇÃO POR ZOH: RESULTADO ESPERADO}
+    \vspace{0.15cm}
+    {\small\color{texto}%
+    As funções de transferência discretas obtidas no domínio $z$ são:\\[0.24cm]
+    \begin{columns}[T,onlytextwidth]
+        % Coluna Esquerda: Gd1(z)
+        \begin{column}{0.48\textwidth}
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.14cm}
+                    \centering
+                    {\small\color{azulMarinho}\textbf{Para $T_s = 0{,}1\text{ s}$:}}\\[0.12cm]
+                    \[
+                        G_{d1}(z) = \frac{0{,}04498\,z + 0{,}04069}{z^2 - 1{,}655\,z + 0{,}7408}
+                    \]
+                    \vspace{0.10cm}
+                \end{minipage}%
+            }
+        \end{column}
+
+        % Coluna Direita: Gd2(z)
+        \begin{column}{0.48\textwidth}
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.14cm}
+                    \centering
+                    {\small\color{azulMarinho}\textbf{Para $T_s = 0{,}5\text{ s}$:}}\\[0.12cm]
+                    \[
+                        G_{d2}(z) = \frac{0{,}6655\,z + 0{,}3896}{z^2 - 0{,}1681\,z + 0{,}2231}
+                    \]
+                    \vspace{0.10cm}
+                \end{minipage}%
+            }
+        \end{column}
+    \end{columns}
+    }
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 36 - POLOS NO PLANO Z E CRITÉRIO DE ESTABILIDADE
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{SISTEMAS DE CONTROLE DIGITAL}
+    \subtituloSlide{POLOS NO PLANO Z E CÍRCULO UNITÁRIO}
+    \vspace{0.15cm}
+    \begin{columns}[T,onlytextwidth]
+        % Coluna Esquerda: Mapeamento z = e^(s Ts) e estabilidade
+        \begin{column}{0.48\textwidth}
+            {\small\color{texto}%
+            Os polos discretos se relacionam com os contínuos por:
+            \[
+                z = e^{s T_s}
+            \]
+
+            \vspace{0.10cm}
+            Um sistema discreto é \textbf{estável} quando todos os polos estão dentro do \textbf{círculo unitário} ($|z| < 1$).\\[0.18cm]
+            Para $s = -1{,}5 \pm j\,2{,}78$, tem-se $|z| = e^{-1{,}5\,T_s}$ e ângulo $\omega_d T_s$.
+            }
+        \end{column}
+
+        % Coluna Direita: Resultado esperado analítico
+        \begin{column}{0.48\textwidth}
+            {\small\color{texto}%
+            \textbf{\color{azulMarinho}Resultado esperado:}\\[0.14cm]
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.10cm}
+                    {\footnotesize\color{texto}%
+                    $\bullet$ \textbf{Com $T_s = 0{,}1\text{ s}$:} $|z| \approx 0{,}861$ e ângulo de cerca de $16^\circ$;\\[0.12cm]
+                    $\bullet$ \textbf{Com $T_s = 0{,}5\text{ s}$:} $|z| \approx 0{,}472$ e ângulo de cerca de $80^\circ$.
+                    }
+                    \vspace{0.10cm}
+                \end{minipage}%
+            }\\[0.20cm]
+            Nos dois casos, $|z| < 1$ (polos dentro do círculo unitário): o sistema discreto é \textbf{estável}.
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 37 - PLOTAGEM DOS POLOS NO PLANO Z (MATLAB)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{SISTEMAS DE CONTROLE DIGITAL}
+    \subtituloSlide{PLOTAGEM DOS POLOS NO PLANO Z}
+    \begin{columns}[T,onlytextwidth]
+        % Coluna Esquerda: Código MATLAB completo da apostila
+        \begin{column}{0.52\textwidth}
+            {\footnotesize\color{texto}%
+            Plotando os polos junto com o círculo unitário:\\[0.10cm]
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.05cm}
+                    {\footnotesize\ttfamily\color{azulSecundario}%
+                    p1 = pole(Gd1); p2 = pole(Gd2);\\[0.02cm]
+                    abs(p1), abs(p2) {\color{texto}\% módulos dos polos}\\[0.02cm]
+                    th = linspace(0, 2*pi, 200);\\[0.02cm]
+                    plot(cos(th), sin(th), \textquotesingle k--\textquotesingle); hold on\\[0.02cm]
+                    plot(real(p1), imag(p1), \textquotesingle bx\textquotesingle, \textquotesingle MarkerSize\textquotesingle, 10)\\[0.02cm]
+                    plot(real(p2), imag(p2), \textquotesingle rx\textquotesingle, \textquotesingle MarkerSize\textquotesingle, 10)\\[0.02cm]
+                    axis equal; grid on\\[0.02cm]
+                    xlabel(\textquotesingle Parte real\textquotesingle); ylabel(\textquotesingle Parte imaginaria\textquotesingle)\\[0.02cm]
+                    legend(\textquotesingle Circulo unitario\textquotesingle, \textquotesingle T\_s = 0,1 s\textquotesingle, \textquotesingle T\_s = 0,5 s\textquotesingle)
+                    }
+                    \vspace{0.05cm}
+                \end{minipage}%
+            }
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 25 da apostila (fig07_plano_z.png)
+        \begin{column}{0.44\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig07_plano_z.png}\\[0.10cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 25:} Polos discretos no plano $z$ e círculo unitário.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 38 - COMPARAÇÃO ENTRE DOIS PERÍODOS DE AMOSTRAGEM (7.4)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{SISTEMAS DE CONTROLE DIGITAL}
+    \subtituloSlide{COMPARAÇÃO ENTRE PERÍODOS DE AMOSTRAGEM}
+    \begin{columns}[T,onlytextwidth]
+        % Coluna Esquerda: Código MATLAB e análise do comportamento em degrau
+        \begin{column}{0.52\textwidth}
+            {\footnotesize\color{texto}%
+            Comparando as respostas ao degrau:\\[0.10cm]
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.05cm}
+                    {\footnotesize\ttfamily\color{azulSecundario}%
+                    step(G, Gd1, Gd2); grid on\\[0.03cm]
+                    legend(\textquotesingle Continuo\textquotesingle, \textquotesingle T\_s = 0,1 s\textquotesingle, \textquotesingle T\_s = 0,5 s\textquotesingle)
+                    }
+                    \vspace{0.05cm}
+                \end{minipage}%
+            }\\[0.2cm]
+            $\bullet$ O MATLAB desenha as respostas discretas em degraus (\textbf{``escada''}), pois o ZOH mantém o valor entre amostras.\\[0.15cm]
+            $\bullet$ \textbf{$T_s = 0{,}1\text{ s}$:} acompanha bem a planta contínua.\\[0.15cm]
+            $\bullet$ \textbf{$T_s = 0{,}5\text{ s}$:} escada grosseira; o pico amostrado ($\approx 1{,}17$) fica abaixo do pico real ($1{,}18$).\\[0.15cm]
+            $\bullet$ O ZOH preserva o ganho em regime: o valor final continua \textbf{1} nos três casos.
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 26 da apostila (fig07_step_comparacao.png)
+        \begin{column}{0.50\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig07_step_comparacao.png}\\[0.10cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 26:} Resposta ao degrau: planta contínua e discretizações com $T_s = 0{,}1\text{ s}$ e $T_s = 0{,}5\text{ s}$.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 39 - ERRO EM REGIME PERMANENTE NO CASO DIGITAL (7.5)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{SISTEMAS DE CONTROLE DIGITAL}
+    \subtituloSlide{ERRO EM REGIME PERMANENTE NO CASO DIGITAL}
+    \begin{columns}[T,onlytextwidth]
+        % Coluna Esquerda: Código MATLAB e conclusões
+        \begin{column}{0.49\textwidth}
+            {\footnotesize\color{texto}%
+            Fechando a malha com realimentação unitária:\\[0.08cm]
+            \noindent\colorbox{fundoCodigo}{%
+                \begin{minipage}{0.96\linewidth}
+                    \vspace{0.05cm}
+                    {\footnotesize\ttfamily\color{azulSecundario}%
+                    Td1 = feedback(Gd1, 1); Td2 = feedback(Gd2, 1);\\[0.02cm]
+                    ess1 = 1 - dcgain(Td1) {\color{texto}\% Ts = 0,1 s}\\[0.02cm]
+                    ess2 = 1 - dcgain(Td2) {\color{texto}\% Ts = 0,5 s}\\[0.02cm]
+                    max(abs(pole(Td1))), max(abs(pole(Td2)))
+                    }
+                    \vspace{0.05cm}
+                \end{minipage}%
+            }\\[0.14cm]
+            $\bullet$ Como o ZOH preserva o ganho DC ($K_p = 1$), o erro em regime para degrau continua \textbf{$e_{ss} = 0{,}5$}, igual ao caso contínuo.\\[0.15cm]
+            $\bullet$ Todos os polos em malha fechada ficam dentro do círculo unitário (sistema \textbf{estável}), mas períodos maiores podem instabilizar a malha.
+            }
+        \end{column}
+
+        % Coluna Direita: Tabela 4 da apostila
+        \begin{column}{0.47\textwidth}
+            \vspace{0.06cm}
+            \centering
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Tabela 4:} Resumo da discretização por ZOH.}\\[0.12cm]
+            {\scriptsize\color{texto}
+            \renewcommand{\arraystretch}{1.35}
+            \begin{tabular}{|l|c|c|}
+                \hline
+                {\color{azulMarinho}\textbf{Grandeza}} & {\color{azulMarinho}\textbf{$T_s = 0{,}1\text{ s}$}} & {\color{azulMarinho}\textbf{$T_s = 0{,}5\text{ s}$}} \\
+                \hline\hline
+                Módulo dos polos (MA) & $0{,}861$ & $0{,}472$ \\
+                \hline
+                Amostras por oscilação & $\approx 22$ & $\approx 4{,}5$ \\
+                \hline
+                Ganho DC & $1$ & $1$ \\
+                \hline
+                Maior $|z|$ em malha fechada & $0{,}884$ & $0{,}783$ \\
+                \hline
+                Erro em regime permanente & $0{,}5$ & $0{,}5$ \\
+                \hline
+            \end{tabular}
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+}

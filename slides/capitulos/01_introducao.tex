@@ -1,0 +1,368 @@
+% ------------------------------------------------
+% SLIDE 1 - CAPA
+% ------------------------------------------------
+{
+\setbeamercolor{background canvas}{bg=white}
+
+\begin{frame}[plain]
+
+    % Cabeçalho institucional
+    \vspace*{0.25cm}
+
+    \begin{minipage}[c]{0.12\textwidth}
+        \centering
+        \includegraphics[width=1.35cm]{logo_ufersa.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.84\textwidth}
+        {\normalsize\color{texto}
+        UNIVERSIDADE FEDERAL RURAL DO SEMI-ÁRIDO\\
+        CENTRO MULTIDISCIPLINAR DE PAU DOS FERROS\\
+        CURSO DE ENGENHARIA DE COMPUTAÇÃO
+        }
+    \end{minipage}
+
+   
+    % Título principal
+    \vspace{0.60cm}
+
+    \begin{center}
+        {\LARGE\bfseries\color{azulMarinho}
+        MATLAB/SIMULINK APLICADOS A\\
+        SISTEMAS DE CONTROLE
+        }
+
+        \vspace{0.25cm}
+
+        {\normalsize\color{texto}
+        MODELAGEM, ANÁLISE E SIMULAÇÃO DE SISTEMAS DINÂMICOS
+        }
+    \end{center}
+
+    % Espaço entre título e identificação dos autores
+    \vspace{0.45cm}
+
+
+    % Autores e disciplina
+    \begin{flushleft}
+        {\normalsize\color{texto}
+        Sistemas de Controle I | 2026.2\\[0.12cm]
+        Diego Nascimento de Oliveira\\[-0.02cm]
+        Douglas Patrick Cardozo Freitas\\[-0.02cm]
+        Paulo Henrique Medeiros da Silva
+        }
+    \end{flushleft}
+
+    % Espaço flexível
+    \vfill
+
+ % Local e data
+\begin{center}
+    {\fontsize{6}{7}\selectfont
+    \color{texto}
+    Pau dos Ferros -- RN\\[-0.15cm]
+    10 de dezembro de 2026
+    }
+\end{center}
+
+\vspace{-0.3cm}
+
+    % Faixa inferior
+    \begin{tikzpicture}[remember picture,overlay]
+        \fill[azulMarinho]
+        (current page.south west)
+        rectangle
+        ([yshift=0.22cm]current page.south east);
+    \end{tikzpicture}
+
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 2 - ROTEIRO DO MINICURSO (SUMÁRIO)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+
+% Comando auxiliar para alinhar número e texto perfeitamente pelo topo
+\newcommand{\itemRoteiro}[4]{%
+    \noindent
+    \begin{minipage}[t]{0.08\linewidth}
+        \vspace{1pt}
+        \colorbox{#1}{\makebox[0.36cm][c]{\textcolor{white}{\bfseries\small #2}}}
+    \end{minipage}%
+    \hspace{0.18cm}%
+    \begin{minipage}[t]{0.87\linewidth}
+        \vspace{0pt}
+        {\footnotesize\bfseries\color{azulMarinho} #3}\\[0.05cm]
+        {\footnotesize\color{texto} #4}
+    \end{minipage}\par\vspace{0.32cm}
+}
+
+\begin{frame}{ROTEIRO DO MINICURSO}
+    \vspace{-0.25cm}
+    \begin{columns}[T, onlytextwidth]
+        % Coluna Esquerda: Tópicos 1 a 4
+        \begin{column}{0.48\textwidth}
+            \itemRoteiro{azulPrincipal}{1}{OBJETIVOS E VISÃO GERAL}{Escopo, pré-requisitos e planta de referência.}
+            \itemRoteiro{azulPrincipal}{2}{ACESSO AO AMBIENTE}{Conta MathWorks, MATLAB Online e Drive.}
+            \itemRoteiro{azulPrincipal}{3}{PRIMEIROS PASSOS NO MATLAB}{Command Window, scripts \texttt{.m}, funções \texttt{tf} e \texttt{step}.}
+            \itemRoteiro{azulPrincipal}{4}{PRIMEIROS PASSOS NO SIMULINK}{Library Browser, montagem de blocos e solver.}
+        \end{column}
+
+        % Coluna Direita: Tópicos 5 a 8
+        \begin{column}{0.48\textwidth}
+            \itemRoteiro{azulPrincipal}{5}{MODELAGEM E ANÁLISE TRANSITÓRIA}{Sistemas de 1ª e 2ª ordem e função \texttt{stepinfo}.}
+            \itemRoteiro{azulPrincipal}{6}{ESTABILIDADE E ERRO EM REGIME}{Polos e zeros, malha fechada e redução de blocos.}
+            \itemRoteiro{azulPrincipal}{7}{SISTEMAS DE CONTROLE DIGITAL}{Amostragem, discretização ZOH (\texttt{c2d}) e plano $z$.}
+            \itemRoteiro{azulPrincipal}{8}{ATIVIDADE PRÁTICA}{Simulação completa e análise dos resultados.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 3 - PRÉ-REQUISITOS E MATERIAL DE APOIO
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{azulClaro}{HTML}{EAF4FC}
+
+\begin{frame}{OBJETIVOS E VISÃO GERAL}
+    \subtituloSlide{PRÉ-REQUISITOS E MATERIAL DE APOIO}
+    \begin{columns}[T, onlytextwidth]
+        % Coluna Esquerda: Conhecimentos e Requisitos
+        \begin{column}{0.54\textwidth}
+            \begin{tikzpicture}
+                \node[
+                    fill=azulClaro,
+                    draw=azulPrincipal,
+                    line width=0.6pt,
+                    rounded corners=4pt,
+                    inner sep=10pt,
+                    text width=\dimexpr\textwidth-20pt\relax,
+                    align=left
+                ] {
+                    {\small\bfseries\color{azulMarinho} CONHECIMENTOS PRÉVIOS}\\[0.14cm]
+                    {\footnotesize\color{texto}
+                    $\bullet$ Noções de Transformada de Laplace;\\[0.08cm]
+                    $\bullet$ Funções de transferência;\\[0.08cm]
+                    $\bullet$ Diagramas de blocos.\\[0.18cm]
+                    \textbf{Observação:} não é necessário conhecimento prévio de MATLAB ou Simulink.
+                    }
+                };
+            \end{tikzpicture}
+
+            \vspace{0.25cm}
+
+            \begin{tikzpicture}
+                \node[
+                    fill=white,
+                    draw=azulSecundario,
+                    line width=0.6pt,
+                    rounded corners=4pt,
+                    inner sep=10pt,
+                    text width=\dimexpr\textwidth-20pt\relax,
+                    align=left
+                ] {
+                    {\small\bfseries\color{azulMarinho} REQUISITOS PARA A PRÁTICA}\\[0.14cm]
+                    {\footnotesize\color{texto}
+                    $\bullet$ Computador com navegador atualizado;\\[0.08cm]
+                    $\bullet$ Acesso estável à internet;\\[0.08cm]
+                    $\bullet$ Conta gratuita da MathWorks.
+                    }
+                };
+            \end{tikzpicture}
+        \end{column}
+
+        % Coluna Direita: QR Code e Repositório
+        \begin{column}{0.42\textwidth}
+            \begin{tikzpicture}
+                \node[
+                    fill=white,
+                    draw=azulPrincipal,
+                    line width=0.6pt,
+                    rounded corners=4pt,
+                    inner sep=10pt,
+                    text width=\dimexpr\textwidth-20pt\relax,
+                    align=center
+                ] {
+                    {\small\bfseries\color{azulMarinho} REPOSITÓRIO DO MINICURSO}\\[0.15cm]
+                    {\footnotesize\color{texto} Acesse a apostila, os scripts \texttt{.m} e os modelos do Simulink:}\\[0.22cm]
+                    \includegraphics[width=3.2cm]{qrcode_github.png}\\[0.18cm]
+                    {\scriptsize\bfseries\color{azulSecundario} github.com/diegonascimento2023/\\minicurso-matlab-simulink-controle}
+                };
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 4 - CRIANDO UMA CONTA MATHWORKS
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\providecommand{\passoConta}[2]{}
+\renewcommand{\passoConta}[2]{%
+    \noindent
+    \begin{minipage}[t]{0.08\linewidth}
+        \vspace{1pt}
+        \colorbox{azulPrincipal}{\makebox[0.36cm][c]{\textcolor{white}{\bfseries\small #1}}}
+    \end{minipage}%
+    \hspace{0.18cm}%
+    \begin{minipage}[t]{0.87\linewidth}
+        \vspace{0pt}
+        {\small\color{texto} #2}
+    \end{minipage}\par\vspace{0.34cm}
+}
+
+\begin{frame}{ACESSO AO AMBIENTE}
+    \subtituloSlide{CRIANDO UMA CONTA MATHWORKS}
+    \begin{columns}[onlytextwidth]
+        \begin{column}{0.54\textwidth}
+            \passoConta{1}{Acesse \textbf{\color{azulSecundario}mathworks.com} e clique em \textbf{Sign In} no canto superior direito.}
+            \passoConta{2}{Selecione a opção para criar uma conta, informe seu e-mail e confirme com o código ou link enviado.}
+            \passoConta{3}{Preencha o formulário: país (\textit{Brazil}), nome, perfil (\textbf{Student}), departamento e confirme ter 13 anos ou mais.}
+            \passoConta{4}{Clique em \textbf{Next} e defina sua senha de acesso.}
+        \end{column}
+
+        \begin{column}{0.42\textwidth}
+            \centering
+            \includegraphics[height=5.0cm, keepaspectratio]{fig02_cadastro.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 1:} Formulário de cadastro na MathWorks.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 5 - ACESSANDO O MATLAB ONLINE
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\begin{frame}{ACESSO AO AMBIENTE}
+    \subtituloSlide{ACESSANDO O MATLAB ONLINE}
+    {\small\color{texto}
+    \textbf{\color{azulPrincipal}1.} Acesse \textbf{\color{azulSecundario}matlab.mathworks.com} e faça login com sua conta MathWorks.\\[0.08cm]
+    \textbf{\color{azulPrincipal}2.} Na tela de seleção, escolha \textbf{Use MATLAB Online (basic)}.\\[0.08cm]
+    \textbf{\color{azulPrincipal}3.} Clique em \textbf{Use now for free} e aguarde a inicialização do ambiente.
+    }
+
+    \vspace{0.12cm}
+
+    \begin{center}
+        \includegraphics[width=0.84\textwidth, trim=0 48 0 0, clip]{fig02_escolha_licenca.png}\\[-0.12cm]
+        {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 2:} Tela de escolha após o login: opção gratuita \textit{Use MATLAB Online (basic)}.}
+    \end{center}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 6 - CONHECENDO A INTERFACE DO MATLAB ONLINE
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+
+\begin{frame}{ACESSO AO AMBIENTE}
+    \subtituloSlide{CONHECENDO A INTERFACE DO MATLAB ONLINE}
+    \begin{columns}[t, onlytextwidth]
+        \begin{column}{0.58\textwidth}
+            \vspace{0pt}
+            \centering
+            \includegraphics[width=\textwidth]{fig02_interface.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 3:} Áreas principais da interface do MATLAB Online.}
+        \end{column}
+
+        \begin{column}{0.39\textwidth}
+            \vspace{0.05cm}%
+            \noindent{\small\color{texto}%
+            \textbf{\color{azulPrincipal}1. Faixa de opções:} abas \textit{Home}, \textit{Plots} e \textit{Apps} (botão \textbf{Simulink}).\\[0.18cm]
+            \textbf{\color{azulPrincipal}2. Files:} arquivos da pasta de trabalho no MATLAB Drive.\\[0.18cm]
+            \textbf{\color{azulPrincipal}3. Workspace:} variáveis criadas na sessão.\\[0.18cm]
+            \textbf{\color{azulPrincipal}4. Command Window:} prompt \texttt{>>} onde se digitam comandos e veem resultados.\\[0.18cm]
+            \textbf{\color{azulMarinho}Figures:} painel que surge ao gerar o primeiro gráfico.
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 7 - VERIFICANDO O AMBIENTE
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\begin{frame}{ACESSO AO AMBIENTE}
+    \subtituloSlide{VERIFICANDO O AMBIENTE}
+    \begin{columns}[t, onlytextwidth]
+        \begin{column}{0.42\textwidth}
+            \vspace{0.05cm}%
+            \noindent{\small\color{texto}%
+            Na \textbf{Command Window}, execute o comando para listar os produtos ativos:\\[0.15cm]
+            \texttt{\bfseries\color{azulSecundario}>> ver}\\[0.22cm]
+            \textbf{\color{azulMarinho}Produtos necessários:}\\[0.08cm]
+            $\bullet$ \textbf{MATLAB};\\[0.06cm]
+            $\bullet$ \textbf{Simulink};\\[0.06cm]
+            $\bullet$ \textbf{Control System Toolbox}.\\[0.22cm]
+            \textbf{\color{azulMarinho}Plano gratuito:}\\[0.06cm]
+            {\footnotesize Até 20 h/mês e queda após ~15 min de inatividade. Salve os arquivos com frequência.}
+            }
+        \end{column}
+
+        \begin{column}{0.54\textwidth}
+            \vspace{0pt}
+            \centering
+            \includegraphics[width=\textwidth]{fig02_ver.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 4:} Saída do comando \texttt{ver}, confirmando Simulink e Control System Toolbox.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 8 - ENVIANDO ARQUIVOS PARA O MATLAB DRIVE
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\providecommand{\passoUpload}[2]{}
+\renewcommand{\passoUpload}[2]{%
+    \noindent
+    \begin{minipage}[t]{0.08\linewidth}
+        \vspace{1pt}
+        \colorbox{azulPrincipal}{\makebox[0.36cm][c]{\textcolor{white}{\bfseries\small #1}}}
+    \end{minipage}%
+    \hspace{0.18cm}%
+    \begin{minipage}[t]{0.87\linewidth}
+        \vspace{0pt}
+        {\small\color{texto} #2}
+    \end{minipage}\par\vspace{0.30cm}
+}
+
+\begin{frame}{ACESSO AO AMBIENTE}
+    \subtituloSlide{ENVIANDO ARQUIVOS PARA O MATLAB DRIVE}
+    \begin{columns}[onlytextwidth]
+        \begin{column}{0.54\textwidth}
+            \passoUpload{1}{Baixe o repositório do GitHub (\textbf{Code} $\rightarrow$ \textbf{Download ZIP}) e extraia no computador.}
+            \passoUpload{2}{No MATLAB Online, clique com o botão direito em uma área vazia do painel \textbf{Files}.}
+            \passoUpload{3}{Escolha \textbf{Upload Files} (arquivos \texttt{.m} ou \texttt{.slx}) ou \textbf{Upload Folders} (pasta inteira).}
+            \passoUpload{4}{Selecione os itens desejados e confirme; dê dois cliques para abri-los.}
+        \end{column}
+
+        \begin{column}{0.42\textwidth}
+            \centering
+            \includegraphics[height=4.8cm, keepaspectratio]{fig02_upload.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 5:} Menu do painel \textit{Files} com opções de envio.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}

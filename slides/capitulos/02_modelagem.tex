@@ -1,0 +1,319 @@
+% ------------------------------------------------
+% SLIDE 9 - COMMAND WINDOW E FUNÇÃO TF
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}{PRIMEIROS PASSOS NO MATLAB}
+    \subtituloSlide{COMMAND WINDOW E FUNÇÃO TF}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Seção 3.2 da apostila
+        \begin{column}{0.48\textwidth}
+            {\small\color{texto}%
+            Na \textbf{Command Window}, cada comando é executado ao pressionar \textit{Enter}.\\[0.22cm]
+            \textbf{\color{azulMarinho}Função de transferência \texttt{tf(num, den)}:}\\[0.08cm]
+            Cria o modelo a partir dos coeficientes do numerador e do denominador, em potências decrescentes de $s$.\\[0.22cm]
+            Para a planta:
+            \[
+                G(s) = \frac{10}{s^2 + 3s + 10}
+            \]
+            \vspace{-0.15cm}%
+            \noindent\colorbox{fundoCodigo}{%
+            \begin{minipage}{0.96\linewidth}
+            \texttt{\color{azulSecundario}clear; clc; close all;}\\[0.08cm]
+            \texttt{\color{azulSecundario}G = tf(10, [1 3 10])}
+            \vspace{0.03cm}
+            \end{minipage}%
+            }
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 6 da apostila (fig03_command_window.png)
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[height=4.3cm, keepaspectratio]{fig03_command_window.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 6:} Criação da função de transferência $G(s)$ na \textit{Command Window}.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 10 - TRABALHANDO COM SCRIPTS (.M)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\providecommand{\passoScript}[2]{}
+\renewcommand{\passoScript}[2]{%
+    \noindent
+    \begin{minipage}[t]{0.08\linewidth}
+        \vspace{1pt}
+        \colorbox{azulPrincipal}{\makebox[0.36cm][c]{\textcolor{white}{\bfseries\small #1}}}
+    \end{minipage}%
+    \hspace{0.18cm}%
+    \begin{minipage}[t]{0.87\linewidth}
+        \vspace{0pt}
+        {\small\color{texto} #2}
+    \end{minipage}\par\vspace{0.34cm}
+}
+
+\begin{frame}[t]{PRIMEIROS PASSOS NO MATLAB}
+    \subtituloSlide{TRABALHANDO COM SCRIPTS (.M)}
+    \vspace{0.2cm}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Fluxo de criação e execução de scripts
+        \begin{column}{0.52\textwidth}
+            {\small\color{texto}%
+            Em um \textbf{script} (arquivo \texttt{.m}), os comandos ficam salvos e são executados de uma só vez — ideal para exemplos que serão repetidos.\\[0.28cm]
+            }
+            \passoScript{1}{Na aba \textbf{Home}, clique em \textbf{New Script}.}
+            \passoScript{2}{Escreva a sequência de comandos no editor.}
+            \passoScript{3}{Salve o arquivo (\texttt{.m}) e clique em \textbf{Run}.}
+        \end{column}
+
+        % Coluna Direita: Sintaxe útil e dica da apostila
+        \begin{column}{0.44\textwidth}
+            {\small\color{texto}%
+            \textbf{\color{azulMarinho}Detalhes importantes de sintaxe:}\\[0.12cm]
+            $\bullet$ \texttt{\bfseries\color{azulSecundario}\%} -- inicia uma linha de comentário;\\[0.12cm]
+            $\bullet$ \texttt{\bfseries\color{azulSecundario}\%\%} -- divide o script em seções executáveis;\\[0.12cm]
+            $\bullet$ \texttt{\bfseries\color{azulSecundario};} -- executa o comando sem exibir o resultado na tela.\\[0.32cm]
+            \textbf{\color{azulMarinho}Arquivos do minicurso:}\\[0.10cm]
+            Os códigos da apostila estão prontos em arquivos \texttt{.m} na pasta \texttt{matlab/} do repositório.
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 11 - RESPOSTA AO DEGRAU COM STEP
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+\definecolor{fundoCodigo}{HTML}{F4F8FC}
+
+\begin{frame}[t]{PRIMEIROS PASSOS NO MATLAB}
+    \subtituloSlide{RESPOSTA AO DEGRAU COM STEP}
+    \vspace{0.15cm}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Comandos da Seção 3.3 e comportamento esperado
+        \begin{column}{0.46\textwidth}
+            {\small\color{texto}%
+            Com o sistema $G(s)$ definido, traçamos sua resposta ao degrau unitário e formatamos o gráfico:\\[0.20cm]
+            \noindent\colorbox{fundoCodigo}{%
+            \begin{minipage}{0.96\linewidth}
+            \texttt{\color{azulSecundario}step(G);}\\[0.05cm]
+            \texttt{\color{azulSecundario}grid on;}\\[0.05cm]
+            \texttt{\color{azulSecundario}title('Resposta ao Degrau de G(s)');}\\[0.05cm]
+            \texttt{\color{azulSecundario}xlabel('Tempo (s)');}\\[0.05cm]
+            \texttt{\color{azulSecundario}ylabel('Amplitude');}
+            \end{minipage}%
+            }\\[0.26cm]
+            \textbf{\color{azulMarinho}Resultado observado:}\\[0.08cm]
+            A saída parte de zero, ultrapassa o valor final (sobresinal típico de sistemas subamortecidos) e estabiliza em \textbf{1}.
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 7 da apostila (fig03_step.png)
+        \begin{column}{0.50\textwidth}
+            \centering
+            \includegraphics[height=4.3cm, keepaspectratio]{fig03_step.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 7:} Resposta ao degrau unitário de $G(s)$.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 12 - ABRINDO O SIMULINK E NOVO MODELO
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\providecommand{\passoSimulink}[2]{}
+\renewcommand{\passoSimulink}[2]{%
+    \noindent
+    \begin{minipage}[t]{0.08\linewidth}
+        \vspace{1pt}
+        \colorbox{azulPrincipal}{\makebox[0.36cm][c]{\textcolor{white}{\bfseries\small #1}}}
+    \end{minipage}%
+    \hspace{0.18cm}%
+    \begin{minipage}[t]{0.87\linewidth}
+        \vspace{0pt}
+        {\small\color{texto} #2}
+    \end{minipage}\par\vspace{0.34cm}
+}
+
+\begin{frame}[t]{PRIMEIROS PASSOS NO SIMULINK}
+    \subtituloSlide{ABRINDO O SIMULINK E NOVO MODELO}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Passo a passo da Seção 4.1 da apostila
+        \begin{column}{0.46\textwidth}
+            {\small\color{texto}%
+            O \textbf{Simulink} permite modelar sistemas dinâmicos por diagramas de blocos sem escrever código.\\[0.24cm]
+            }
+            \passoSimulink{1}{Na aba \textbf{Home} do MATLAB, clique em \textbf{Simulink} (ou digite \texttt{\color{azulSecundario}simulink} na \textit{Command Window}).}
+            \passoSimulink{2}{Na tela inicial (\textit{Start Page}), selecione \textbf{Blank Model}.}
+            \passoSimulink{3}{Salve o arquivo (\texttt{.slx}) no MATLAB Drive antes de inserir os blocos.}
+        \end{column}
+
+        % Coluna Direita: Figura 8 da apostila (fig04_start_page.png)
+        \begin{column}{0.50\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig04_start_page.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 8:} Tela inicial do Simulink com a opção \textit{Blank Model}.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 13 - BIBLIOTECA DE BLOCOS (LIBRARY BROWSER)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\begin{frame}[t]{PRIMEIROS PASSOS NO SIMULINK}
+    \subtituloSlide{BIBLIOTECA DE BLOCOS (LIBRARY BROWSER)}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Acesso e blocos essenciais da Seção 4.2
+        \begin{column}{0.46\textwidth}
+            {\small\color{texto}%
+            Clique no ícone \textbf{Library Browser} na faixa superior (ou digite o nome do bloco direto no canvas) e arraste para o modelo:\\[0.24cm]
+            \textbf{\color{azulMarinho}Blocos utilizados:}\\[0.10cm]
+            $\bullet$ \textbf{Step} (\textit{Sources}): sinal de entrada degrau;\\[0.12cm]
+            $\bullet$ \textbf{Transfer Fcn} (\textit{Continuous}): função de transferência $G(s)$;\\[0.12cm]
+            $\bullet$ \textbf{Scope} (\textit{Sinks}): visualização gráfica da resposta no tempo.
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 9 da apostila (fig04_library_browser.png)
+        \begin{column}{0.50\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig04_library_browser.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 9:} \textit{Library Browser} do Simulink com as bibliotecas de blocos.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 14 - DIAGRAMA EM MALHA ABERTA E PARÂMETROS
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\begin{frame}[t]{PRIMEIROS PASSOS NO SIMULINK}
+    \subtituloSlide{DIAGRAMA EM MALHA ABERTA E PARÂMETROS}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Conexão e configuração dos blocos (Seção 4.3)
+        \begin{column}{0.48\textwidth}
+            {\small\color{texto}%
+            Conecte os blocos em série (\textbf{Step} $\rightarrow$ \textbf{Transfer Fcn} $\rightarrow$ \textbf{Scope}) e dê duplo clique para configurar:\\[0.24cm]
+            \textbf{\color{azulMarinho}1. Bloco Step:}\\[0.08cm]
+            $\bullet$ \textit{Step time}: \texttt{\color{azulSecundario}0} (degrau aplicado em $t = 0\text{ s}$);\\[0.06cm]
+            $\bullet$ \textit{Initial value}: \texttt{\color{azulSecundario}0} \,|\, \textit{Final value}: \texttt{\color{azulSecundario}1}.\\[0.24cm]
+            \textbf{\color{azulMarinho}2. Bloco Transfer Fcn:}\\[0.08cm]
+            Para $G(s) = \frac{10}{s^2 + 3s + 10}$:\\[0.06cm]
+            $\bullet$ \textit{Numerator coefficients}: \texttt{\color{azulSecundario}[10]}\\[0.06cm]
+            $\bullet$ \textit{Denominator coefficients}: \texttt{\color{azulSecundario}[1 3 10]}
+            }
+        \end{column}
+
+        % Coluna Direita: Figuras 10 e 11 da apostila
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=1.65cm, keepaspectratio]{fig04_modelo_malha_aberta.png}\\[0.04cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 10:} Diagrama de blocos em malha aberta.}\\[0.18cm]
+            \includegraphics[width=\linewidth, height=2.45cm, keepaspectratio]{fig04_parametros_tf.png}\\[0.04cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 11:} Parâmetros do bloco \textit{Transfer Fcn}.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 15 - CONFIGURAÇÕES DA SIMULAÇÃO (MODEL SETTINGS)
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\begin{frame}[t]{PRIMEIROS PASSOS NO SIMULINK}
+    \subtituloSlide{CONFIGURAÇÕES DA SIMULAÇÃO (MODEL SETTINGS)}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Configurações de tempo e solver (Seção 4.4)
+        \begin{column}{0.46\textwidth}
+            {\small\color{texto}%
+            Antes de simular, defina o intervalo de tempo e a resolução numérica:\\[0.24cm]
+            \textbf{\color{azulMarinho}1. Tempo de parada (\textit{Stop time}):}\\[0.08cm]
+            Ajuste diretamente na barra superior da janela do Simulink (ex.: \texttt{\color{azulSecundario}5} ou \texttt{\color{azulSecundario}10} segundos).\\[0.24cm]
+            \textbf{\color{azulMarinho}2. Suavidade da curva (\textit{Solver}):}\\[0.08cm]
+            Acesse \textbf{Modeling} $\rightarrow$ \textbf{Model Settings} (ou \texttt{Ctrl+E}) e, na aba \textit{Solver}, defina \textit{Max step size} (ex.: \texttt{\color{azulSecundario}0.01}) para evitar gráficos serrilhados.
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 12 da apostila (fig04_model_settings.png)
+        \begin{column}{0.50\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig04_model_settings.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 12:} Janela \textit{Model Settings} com parâmetros de tempo e \textit{Solver}.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
+
+% ------------------------------------------------
+% SLIDE 16 - EXECUTANDO A SIMULAÇÃO E SCOPE
+% ------------------------------------------------
+{
+\definecolor{azulPrincipal}{HTML}{078FE8}
+\definecolor{azulSecundario}{HTML}{1765A3}
+
+\providecommand{\passoScope}[2]{}
+\renewcommand{\passoScope}[2]{%
+    \noindent
+    \begin{minipage}[t]{0.08\linewidth}
+        \vspace{1pt}
+        \colorbox{azulPrincipal}{\makebox[0.36cm][c]{\textcolor{white}{\bfseries\small #1}}}
+    \end{minipage}%
+    \hspace{0.18cm}%
+    \begin{minipage}[t]{0.87\linewidth}
+        \vspace{0pt}
+        {\small\color{texto} #2}
+    \end{minipage}\par\vspace{0.30cm}
+}
+
+\begin{frame}[t]{PRIMEIROS PASSOS NO SIMULINK}
+    \subtituloSlide{EXECUTANDO A SIMULAÇÃO E VISUALIZAÇÃO NO SCOPE}
+    \begin{columns}[onlytextwidth]
+        % Coluna Esquerda: Execução e visualização no Scope
+        \begin{column}{0.46\textwidth}
+            \passoScope{1}{Na aba \textbf{Simulation}, clique no botão verde \textbf{Run} (ou pressione \texttt{Ctrl+T}).}
+            \passoScope{2}{Dê duplo clique no bloco \textbf{Scope} para abrir a janela gráfica.}
+            \passoScope{3}{Se necessário, clique em \textbf{Autoscale} (ícone de binóculo/eixos) para ajustar o enquadramento.}
+            \vspace{0.08cm}%
+            {\small\color{texto}%
+            \textbf{\color{azulMarinho}Resultado esperado:}\\[0.08cm]
+            A curva obtida no \textit{Scope} reproduz exatamente a resposta ao degrau gerada pelo comando \texttt{\color{azulSecundario}step(G)} no MATLAB.
+            }
+        \end{column}
+
+        % Coluna Direita: Figura 13 da apostila (fig04_scope.png)
+        \begin{column}{0.50\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=4.3cm, keepaspectratio]{fig04_scope.png}\\[0.08cm]
+            {\scriptsize\color{texto} {\bfseries\color{azulMarinho}Figura 13:} Resposta ao degrau de $G(s)$ visualizada no bloco \textit{Scope}.}
+        \end{column}
+    \end{columns}
+\end{frame}
+}
